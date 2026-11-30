@@ -16,19 +16,30 @@ export default async function handler(req, res) {
     });
   }
 
-  // Elegimos qué información consultar
   const tipo = req.query.tipo || "tabla";
 
   let endpoint = "";
   let nombreConsulta = "";
 
   if (tipo === "jornadas") {
-    endpoint =
-      `/stages/${encodeURIComponent(stageId)}/rounds`;
+    endpoint = `/stages/${encodeURIComponent(stageId)}/rounds`;
     nombreConsulta = "Jornadas de la primera fase";
-  } else if (tipo === "tabla") {
+  } else if (tipo === "partidos") {
+    const roundId = req.query.jornada;
+
+    if (!roundId) {
+      return res.status(400).json({
+        error: "Falta indicar el ID de la jornada",
+      });
+    }
+
     endpoint =
-      `/stages/${encodeURIComponent(stageId)}/table`;
+      `/stages/${encodeURIComponent(stageId)}` +
+      `/rounds/${encodeURIComponent(roundId)}/matchs`;
+
+    nombreConsulta = "Partidos de la jornada";
+  } else if (tipo === "tabla") {
+    endpoint = `/stages/${encodeURIComponent(stageId)}/table`;
     nombreConsulta = "Tabla de posiciones - Primera fase";
   } else {
     return res.status(400).json({
@@ -45,7 +56,7 @@ export default async function handler(req, res) {
       method: "GET",
       headers: {
         "x-api-key": apiKey,
-        "lang": "es",
+        lang: "es",
       },
     });
 

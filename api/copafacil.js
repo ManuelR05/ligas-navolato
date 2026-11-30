@@ -7,7 +7,7 @@ export default async function handler(req, res) {
   }
 
   const apiKey = process.env.COPAFACIL_API_KEY;
-  const tournamentId = "-9ctel@mhk4";
+  const tournamentId = "-9ctel@f14z";
 
   if (!apiKey || !tournamentId) {
     return res.status(500).json({

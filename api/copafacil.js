@@ -1,53 +1,45 @@
 
+const torneos = {
+  "panalitos": "-9ctel@mhk4",
+  "chupones": "-9ctel@ij3x",
+  "pandas": "-9ctel@js77",
+  "osos": "-9ctel@nzt2",
+  "infantil": "-9ctel@1o6s",
+  "juvenil-a": "-9ctel@nqkj",
+  "juvenil-b": "-9ctel@ka8e",
+  "juvenil-c": "-9ctel@yq7s",
+  "libre-femenil": "-9ctel@afc8",
+  "prueba-tecnica": "-9ctel@f14z"
+};
+
 export default async function handler(req, res) {
   if (req.method !== "GET") {
     return res.status(405).json({
-      error: "Método no permitido",
+      error: "Método no permitido"
     });
   }
 
   const apiKey = process.env.COPAFACIL_API_KEY;
-  const tournamentId = "-9ctel@f14z";
-  const stageId = "1796063374598";
 
   if (!apiKey) {
     return res.status(500).json({
-      error: "Falta configurar la API key",
+      error: "Falta configurar la API key"
+    });
+  }
+
+  const categoria = req.query.categoria || "prueba-tecnica";
+  const tournamentId = torneos[categoria];
+
+  if (!tournamentId) {
+    return res.status(400).json({
+      error: "Categoría no reconocida",
+      categoria
     });
   }
 
   const tipo = req.query.tipo || "tabla";
 
-  let endpoint = "";
-  let nombreConsulta = "";
-
-  if (tipo === "jornadas") {
-    endpoint = `/stages/${encodeURIComponent(stageId)}/rounds`;
-    nombreConsulta = "Jornadas de la primera fase";
-  } else if (tipo === "partidos") {
-    const roundId = req.query.jornada;
-
-    if (!roundId) {
-      return res.status(400).json({
-        error: "Falta indicar el ID de la jornada",
-      });
-    }
-
-    endpoint =
-      `/stages/${encodeURIComponent(stageId)}` +
-      `/rounds/${encodeURIComponent(roundId)}/matchs`;
-
-    nombreConsulta = "Partidos de la jornada";
-  } else if (tipo === "tabla") {
-    endpoint = `/stages/${encodeURIComponent(stageId)}/table`;
-    nombreConsulta = "Tabla de posiciones - Primera fase";
-  } else {
-    return res.status(400).json({
-      error: "Tipo de consulta no válido",
-    });
-  }
-
-  try {
+  async function consultarCopaFacil(endpoint) {
     const url =
       `https://copafacil.com/api2/tournament/${encodeURIComponent(tournamentId)}` +
       endpoint;
@@ -56,8 +48,8 @@ export default async function handler(req, res) {
       method: "GET",
       headers: {
         "x-api-key": apiKey,
-        lang: "es",
-      },
+        lang: "es"
+      }
     });
 
     const body = await response.text();
@@ -70,16 +62,99 @@ export default async function handler(req, res) {
       data = body;
     }
 
+    return {
+      status: response.status,
+      data
+    };
+  }
+
+  try {
+    // Consultar las etapas del torneo seleccionado.
+    const consultaEtapas = await consultarCopaFacil("/stages");
+
+    if (consultaEtapas.status !== 200) {
+      return res.status(200).json({
+        upstreamStatus: consultaEtapas.status,
+        error: "No se pudieron consultar las etapas",
+        tournamentId,
+        data: consultaEtapas.data
+      });
+    }
+
+    const etapas = Array.isArray(consultaEtapas.data)
+      ? consultaEtapas.data
+      : [];
+
+    if (tipo === "etapas") {
+      return res.status(200).json({
+        upstreamStatus: 200,
+        categoria,
+        tournamentId,
+        data: etapas
+      });
+    }
+
+    if (etapas.length === 0) {
+      return res.status(200).json({
+        upstreamStatus: 200,
+        categoria,
+        tournamentId,
+        data: [],
+        mensaje: "Este torneo todavía no tiene etapas registradas."
+      });
+    }
+
+    const stageId = req.query.etapa || etapas[0].id;
+
+    if (!etapas.some((etapa) => String(etapa.id) === String(stageId))) {
+      return res.status(400).json({
+        error: "La etapa indicada no pertenece a este torneo"
+      });
+    }
+
+    let endpoint = "";
+    let nombreConsulta = "";
+
+    if (tipo === "jornadas") {
+      endpoint = `/stages/${encodeURIComponent(stageId)}/rounds`;
+      nombreConsulta = "Jornadas de la competencia";
+    } else if (tipo === "partidos") {
+      const roundId = req.query.jornada;
+
+      if (!roundId) {
+        return res.status(400).json({
+          error: "Falta indicar el ID de la jornada"
+        });
+      }
+
+      endpoint =
+        `/stages/${encodeURIComponent(stageId)}` +
+        `/rounds/${encodeURIComponent(roundId)}/matchs`;
+
+      nombreConsulta = "Partidos de la jornada";
+    } else if (tipo === "tabla") {
+      endpoint = `/stages/${encodeURIComponent(stageId)}/table`;
+      nombreConsulta = "Tabla de posiciones";
+    } else {
+      return res.status(400).json({
+        error: "Tipo de consulta no válido"
+      });
+    }
+
+    const consulta = await consultarCopaFacil(endpoint);
+
     return res.status(200).json({
-      upstreamStatus: response.status,
+      upstreamStatus: consulta.status,
       test: nombreConsulta,
+      categoria,
       tournamentId,
       stageId,
-      data,
+      data: consulta.data
     });
-  } catch {
+
+  } catch (error) {
     return res.status(500).json({
-      error: "No fue posible conectar con Copa Fácil",
+      error: "No fue posible conectar con Copa Fácil"
     });
   }
 }

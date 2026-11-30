@@ -16,10 +16,30 @@ export default async function handler(req, res) {
     });
   }
 
+  // Elegimos qué información consultar
+  const tipo = req.query.tipo || "tabla";
+
+  let endpoint = "";
+  let nombreConsulta = "";
+
+  if (tipo === "jornadas") {
+    endpoint =
+      `/stages/${encodeURIComponent(stageId)}/rounds`;
+    nombreConsulta = "Jornadas de la primera fase";
+  } else if (tipo === "tabla") {
+    endpoint =
+      `/stages/${encodeURIComponent(stageId)}/table`;
+    nombreConsulta = "Tabla de posiciones - Primera fase";
+  } else {
+    return res.status(400).json({
+      error: "Tipo de consulta no válido",
+    });
+  }
+
   try {
     const url =
       `https://copafacil.com/api2/tournament/${encodeURIComponent(tournamentId)}` +
-      `/stages/${encodeURIComponent(stageId)}/table`;
+      endpoint;
 
     const response = await fetch(url, {
       method: "GET",
@@ -32,6 +52,7 @@ export default async function handler(req, res) {
     const body = await response.text();
 
     let data;
+
     try {
       data = JSON.parse(body);
     } catch {
@@ -40,7 +61,7 @@ export default async function handler(req, res) {
 
     return res.status(200).json({
       upstreamStatus: response.status,
-      test: "Tabla de posiciones - Primera fase",
+      test: nombreConsulta,
       tournamentId,
       stageId,
       data,

@@ -8,16 +8,18 @@ export default async function handler(req, res) {
 
   const apiKey = process.env.COPAFACIL_API_KEY;
   const tournamentId = "-9ctel@f14z";
+  const stageId = "1796063374598";
 
-  if (!apiKey || !tournamentId) {
+  if (!apiKey) {
     return res.status(500).json({
-      error: "Faltan variables de configuración",
+      error: "Falta configurar la API key",
     });
   }
 
   try {
     const url =
-      `https://copafacil.com/api2/tournament/${encodeURIComponent(tournamentId)}/stages`;
+      `https://copafacil.com/api2/tournament/${encodeURIComponent(tournamentId)}` +
+      `/stages/${encodeURIComponent(stageId)}/table`;
 
     const response = await fetch(url, {
       method: "GET",
@@ -38,8 +40,9 @@ export default async function handler(req, res) {
 
     return res.status(200).json({
       upstreamStatus: response.status,
-      test: "Etapas del torneo",
+      test: "Tabla de posiciones - Primera fase",
       tournamentId,
+      stageId,
       data,
     });
   } catch {

@@ -21,6 +21,7 @@ import AdminPublicaciones from "./pages/AdminPublicaciones";
 import RecuperarPassword from "./pages/RecuperarPassword";
 import DetallePublicacion from "./pages/DetallePublicacion";
 import AdminComentarios from "./pages/AdminComentarios";
+import TablaPosiciones from "./pages/TablaPosiciones";
 
 function PanelAdmin() {
   const [seccion, setSeccion] = useState("Inicio");
@@ -317,6 +318,10 @@ function App() {
         <Route
   path="/categorias/:nombreCategoria"
   element={<DetalleCategoria />}
+/>
+<Route
+  path="/categorias/:nombreCategoria/tabla"
+  element={<TablaPosiciones />}
 />
 
         <Route path="/login" element={<Login />} />

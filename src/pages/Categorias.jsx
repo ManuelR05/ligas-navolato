@@ -11,6 +11,7 @@ const categorias = [
   { nombre: "Juvenil B", anio: "2011-2012", rama: "Varonil", ruta: "juvenil-b", numero: "07" },
   { nombre: "Juvenil C", anio: "2009-2010", rama: "Varonil", ruta: "juvenil-c", numero: "08" },
   { nombre: "Libre Femenil", anio: "Libre", rama: "Femenil", ruta: "libre-femenil", numero: "09" },
+  { nombre: "PRUEBA TÉCNICA", anio: "—", rama: "Pruebas", ruta: "prueba-tecnica", numero: "10" },
 ];
 
 function Categorias() {

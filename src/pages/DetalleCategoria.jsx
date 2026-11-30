@@ -10,7 +10,13 @@ const categorias = {
   "juvenil-a": { nombre: "Juvenil A", anio: "2013-2014", rama: "Varonil" },
   "juvenil-b": { nombre: "Juvenil B", anio: "2011-2012", rama: "Varonil" },
   "juvenil-c": { nombre: "Juvenil C", anio: "2009-2010", rama: "Varonil" },
-  "libre-femenil": { nombre: "Libre Femenil", anio: "Libre", rama: "Femenil" }
+  "libre-femenil": { nombre: "Libre Femenil", anio: "Libre", rama: "Femenil" },
+"prueba-tecnica": {
+  nombre: "PRUEBA TÉCNICA",
+  anio: "—",
+  rama: "Pruebas",
+  copafacilId: "-9ctel@f14z"
+}
 };
 
 const secciones = [
@@ -56,18 +62,47 @@ function DetalleCategoria() {
         Información de {categoria.nombre}
       </h2>
 
-      <div className="detalle-grid">
-        {secciones.map((seccion) => (
-          <article className="detalle-tarjeta" key={seccion.nombre}>
-            <span className="detalle-icono">{seccion.icono}</span>
-            <h3>{seccion.nombre}</h3>
-            <p>{seccion.descripcion}</p>
-            <div className="detalle-proximamente">
-              Información próximamente
-            </div>
-          </article>
-        ))}
-      </div>
+  
+<div className="detalle-grid">
+  {secciones.map((seccion) => {
+    const contenido = (
+      <>
+        <span className="detalle-icono">{seccion.icono}</span>
+        <h3>{seccion.nombre}</h3>
+        <p>{seccion.descripcion}</p>
+        <div className="detalle-proximamente">
+          {nombreCategoria === "prueba-tecnica" &&
+          seccion.nombre === "Tabla de posiciones"
+            ? "Consultar clasificación →"
+            : "Información próximamente"}
+        </div>
+      </>
+    );
+
+    if (
+      nombreCategoria === "prueba-tecnica" &&
+      seccion.nombre === "Tabla de posiciones"
+    ) {
+      return (
+        <Link
+          to={`/categorias/${nombreCategoria}/tabla`}
+          className="detalle-tarjeta"
+          key={seccion.nombre}
+          style={{ textDecoration: "none", color: "inherit" }}
+        >
+          {contenido}
+        </Link>
+      );
+    }
+
+    return (
+      <article className="detalle-tarjeta" key={seccion.nombre}>
+        {contenido}
+      </article>
+    );
+  })}
+</div>
+
 
       <div className="categorias-eslogan">
         <strong>Formando talentos, construyendo futuro.</strong>

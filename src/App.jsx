@@ -22,6 +22,7 @@ import RecuperarPassword from "./pages/RecuperarPassword";
 import DetallePublicacion from "./pages/DetallePublicacion";
 import AdminComentarios from "./pages/AdminComentarios";
 import TablaPosiciones from "./pages/TablaPosiciones";
+import JornadasResultados from "./pages/JornadasResultados";
 
 function PanelAdmin() {
   const [seccion, setSeccion] = useState("Inicio");
@@ -323,7 +324,10 @@ function App() {
   path="/categorias/:nombreCategoria/tabla"
   element={<TablaPosiciones />}
 />
-
+<Route
+  path="/categorias/:nombreCategoria/resultados"
+  element={<JornadasResultados />}
+/>
         <Route path="/login" element={<Login />} />
 <Route path="/admin" element={<AdminProtegido />} />
 <Route path="/recuperar-password" element={<RecuperarPassword />} />

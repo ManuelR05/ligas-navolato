@@ -2,21 +2,21 @@
 import { Link, useParams } from "react-router-dom";
 
 const categorias = {
-  "panalitos": { nombre: "Pañalitos", anio: "2023-2024", rama: "Mixto" },
-  "chupones": { nombre: "Chupones", anio: "2021-2022", rama: "Mixto" },
-  "pandas": { nombre: "Pandas", anio: "2019-2020", rama: "Mixto" },
-  "osos": { nombre: "Osos", anio: "2017-2018", rama: "Mixto" },
-  "infantil": { nombre: "Infantil", anio: "2015-2016", rama: "Mixto" },
+  panalitos: { nombre: "Pañalitos", anio: "2023-2024", rama: "Mixto" },
+  chupones: { nombre: "Chupones", anio: "2021-2022", rama: "Mixto" },
+  pandas: { nombre: "Pandas", anio: "2019-2020", rama: "Mixto" },
+  osos: { nombre: "Osos", anio: "2017-2018", rama: "Mixto" },
+  infantil: { nombre: "Infantil", anio: "2015-2016", rama: "Mixto" },
   "juvenil-a": { nombre: "Juvenil A", anio: "2013-2014", rama: "Varonil" },
   "juvenil-b": { nombre: "Juvenil B", anio: "2011-2012", rama: "Varonil" },
   "juvenil-c": { nombre: "Juvenil C", anio: "2009-2010", rama: "Varonil" },
   "libre-femenil": { nombre: "Libre Femenil", anio: "Libre", rama: "Femenil" },
-"prueba-tecnica": {
-  nombre: "PRUEBA TÉCNICA",
-  anio: "—",
-  rama: "Pruebas",
-  copafacilId: "-9ctel@f14z"
-}
+  "prueba-tecnica": {
+    nombre: "PRUEBA TÉCNICA",
+    anio: "—",
+    rama: "Pruebas",
+    copafacilId: "-9ctel@f14z"
+  }
 };
 
 const secciones = [
@@ -43,7 +43,6 @@ function DetalleCategoria() {
 
   return (
     <main className="public-section detalle-categoria">
-
       <Link to="/categorias" className="boton-volver">
         ← Volver a categorías
       </Link>
@@ -62,52 +61,57 @@ function DetalleCategoria() {
         Información de {categoria.nombre}
       </h2>
 
-  
-<div className="detalle-grid">
-  {secciones.map((seccion) => {
-    const contenido = (
-      <>
-        <span className="detalle-icono">{seccion.icono}</span>
-        <h3>{seccion.nombre}</h3>
-        <p>{seccion.descripcion}</p>
-        <div className="detalle-proximamente">
-          {nombreCategoria === "prueba-tecnica" &&
-          seccion.nombre === "Tabla de posiciones"
-            ? "Consultar clasificación →"
-            : "Información próximamente"}
-        </div>
-      </>
-    );
+      <div className="detalle-grid">
+        {secciones.map((seccion) => {
+          const esPrueba = nombreCategoria === "prueba-tecnica";
+          const esTabla =
+            esPrueba && seccion.nombre === "Tabla de posiciones";
+          const esResultados =
+            esPrueba && seccion.nombre === "Resultados";
 
-    if (
-      nombreCategoria === "prueba-tecnica" &&
-      seccion.nombre === "Tabla de posiciones"
-    ) {
-      return (
-        <Link
-          to={`/categorias/${nombreCategoria}/tabla`}
-          className="detalle-tarjeta"
-          key={seccion.nombre}
-          style={{ textDecoration: "none", color: "inherit" }}
-        >
-          {contenido}
-        </Link>
-      );
-    }
+          const contenido = (
+            <>
+              <span className="detalle-icono">{seccion.icono}</span>
+              <h3>{seccion.nombre}</h3>
+              <p>{seccion.descripcion}</p>
+              <div className="detalle-proximamente">
+                {esTabla
+                  ? "Consultar clasificación →"
+                  : esResultados
+                  ? "Consultar jornadas y resultados →"
+                  : "Información próximamente"}
+              </div>
+            </>
+          );
 
-    return (
-      <article className="detalle-tarjeta" key={seccion.nombre}>
-        {contenido}
-      </article>
-    );
-  })}
-</div>
+          if (esTabla || esResultados) {
+            return (
+              <Link
+                to={
+                  esTabla
+                    ? `/categorias/${nombreCategoria}/tabla`
+                    : `/categorias/${nombreCategoria}/resultados`
+                }
+                className="detalle-tarjeta"
+                key={seccion.nombre}
+                style={{ textDecoration: "none", color: "inherit" }}
+              >
+                {contenido}
+              </Link>
+            );
+          }
 
+          return (
+            <article className="detalle-tarjeta" key={seccion.nombre}>
+              {contenido}
+            </article>
+          );
+        })}
+      </div>
 
       <div className="categorias-eslogan">
         <strong>Formando talentos, construyendo futuro.</strong>
       </div>
-
     </main>
   );
 }

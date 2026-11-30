@@ -1,48 +1,53 @@
 
 export default async function handler(req, res) {
-  // Solo permitimos solicitudes GET
   if (req.method !== "GET") {
     return res.status(405).json({
       error: "Método no permitido",
     });
   }
 
-  // Verificamos que exista la llave de Copa Fácil
   const apiKey = process.env.COPAFACIL_API_KEY;
   const tournamentId = process.env.COPAFACIL_TOURNAMENT_ID;
 
+  // Código público de la categoría Pañalitos
+  const stageId = "mhk4";
+
   if (!apiKey || !tournamentId) {
     return res.status(500).json({
-      error: "Falta configurar la conexión con Copa Fácil",
+      error: "Faltan variables de configuración",
     });
   }
 
-  // Consultamos las etapas del torneo
   try {
-    const response = await fetch(
-      `https://copafacil.com/api2/tournament/${encodeURIComponent(
-        tournamentId
-      )}/stages`,
-      {
-        method: "GET",
-        headers: {
-          "x-api-key": apiKey,
-        },
-      }
-    );
+    const url =
+      `https://copafacil.com/api2/tournament/${encodeURIComponent(tournamentId)}` +
+      `/stages/${encodeURIComponent(stageId)}/table`;
 
-    if (!response.ok) {
-      return res.status(response.status).json({
-        error: "No se pudo consultar la información de Copa Fácil",
-      });
+    const response = await fetch(url, {
+      method: "GET",
+      headers: {
+        "x-api-key": apiKey,
+      },
+    });
+
+    const body = await response.text();
+
+    let data;
+    try {
+      data = JSON.parse(body);
+    } catch {
+      data = body;
     }
 
-    const data = await response.json();
-
-    return res.status(200).json(data);
-  } catch (error) {
+    return res.status(200).json({
+      upstreamStatus: response.status,
+      categoryTest: "Pañalitos",
+      stageId,
+      data,
+    });
+  } catch {
     return res.status(500).json({
-      error: "Error al conectar con Copa Fácil",
+      error: "No fue posible conectar con Copa Fácil",
     });
   }
 }

@@ -27,7 +27,7 @@ export default async function handler(req, res) {
     });
   }
 
-  const categoria = req.query.categoria || "prueba-tecnica";
+  const categoria = req.query.categoria || "panalitos";
   const tournamentId = torneos[categoria];
 
   if (!tournamentId) {

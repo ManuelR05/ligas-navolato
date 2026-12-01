@@ -54,7 +54,7 @@ function EquiposCategoria() {
         }
       } catch (err) {
         if (activo) {
-          setError(err.message);
+          setError(err.message || "Ocurrió un error al consultar los equipos.");
         }
       } finally {
         if (activo) {
@@ -77,139 +77,141 @@ function EquiposCategoria() {
 
   if (!nombre) {
     return (
-      <main className="public-section">
-        <h2>Categoría no encontrada</h2>
-        <Link to="/categorias">Volver a categorías</Link>
+      <main className="equipos-pagina">
+        <div className="equipos-estado">
+          <h2>Categoría no encontrada</h2>
+          <Link to="/categorias" className="equipos-boton-volver">
+            Volver a categorías
+          </Link>
+        </div>
       </main>
     );
   }
 
   return (
-    <main className="public-section detalle-categoria">
+    <main className="equipos-pagina">
+      <div className="equipos-contenedor">
 
-      <Link
-        to={`/categorias/${nombreCategoria}`}
-        className="boton-volver"
-      >
-        ← Volver a {nombre}
-      </Link>
+        <Link
+          to={`/categorias/${nombreCategoria}`}
+          className="equipos-boton-volver"
+        >
+          ← Volver a {nombre}
+        </Link>
 
-      <section className="detalle-encabezado">
-        <span>TEMPORADA 2026-2027</span>
-        <h1>EQUIPOS PARTICIPANTES</h1>
-        <h2>{nombre.toUpperCase()}</h2>
-        <p>Equipos oficialmente registrados en Copa Fácil.</p>
-      </section>
-
-      <section style={{ marginTop: "35px" }}>
-
-        <h2 className="detalle-titulo">
-          🛡️ Equipos de {nombre}
-        </h2>
-
-        {cargando ? (
-          <p style={{ textAlign: "center" }}>
-            Consultando equipos...
+        <header className="equipos-encabezado">
+          <span>TEMPORADA OFICIAL 2026-2027</span>
+          <h1>EQUIPOS PARTICIPANTES</h1>
+          <h2>{nombre.toUpperCase()}</h2>
+          <p>
+            Conoce los equipos registrados y consulta sus perfiles deportivos.
           </p>
-        ) : error ? (
-          <p style={{ textAlign: "center", color: "#c9232b" }}>
-            {error}
-          </p>
-        ) : (
-          <>
-            <p style={{ textAlign: "center", color: "#666" }}>
-              Equipos participantes: <strong>{equipos.length}</strong>
-            </p>
+          <div className="equipos-linea"></div>
+        </header>
 
-            {equipos.length === 0 ? (
-              <p style={{ textAlign: "center", color: "#666" }}>
+        <section className="equipos-resumen">
+          <div>
+            <strong>{cargando ? "—" : equipos.length}</strong>
+            <span>EQUIPOS PARTICIPANTES</span>
+          </div>
+          <div>
+            <strong>2026-2027</strong>
+            <span>TEMPORADA</span>
+          </div>
+          <div>
+            <strong>COPA FÁCIL</strong>
+            <span>FUENTE DE INFORMACIÓN</span>
+          </div>
+        </section>
+
+        <section className="equipos-listado">
+          <div className="equipos-titulo-seccion">
+            <div>
+              <span>COMPETENCIA OFICIAL</span>
+              <h2>Equipos de {nombre}</h2>
+            </div>
+            {!cargando && !error && (
+              <span className="equipos-total">
+                {equipos.length} {equipos.length === 1 ? "equipo" : "equipos"}
+              </span>
+            )}
+          </div>
+
+          {cargando ? (
+            <div className="equipos-estado">
+              <div className="equipos-cargando"></div>
+              <p>Consultando equipos en Copa Fácil...</p>
+            </div>
+          ) : error ? (
+            <div className="equipos-estado equipos-error">
+              <strong>No fue posible cargar los equipos</strong>
+              <p>{error}</p>
+            </div>
+          ) : equipos.length === 0 ? (
+            <div className="equipos-estado">
+              <span className="equipos-vacio-icono">⚽</span>
+              <h3>Próximamente</h3>
+              <p>
                 Todavía no hay equipos registrados en esta categoría.
               </p>
-            ) : (
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns:
-                    "repeat(auto-fit, minmax(230px, 1fr))",
-                  gap: "18px",
-                  marginTop: "25px"
-                }}
-              >
-                {equipos.map((equipo, indice) => (
-                 
-<Link
-  key={equipo.id}
-  to={`/categorias/${nombreCategoria}/equipos/${equipo.id}`}
-  style={{
-    display: "flex",
-    alignItems: "center",
-    gap: "15px",
-    padding: "20px",
-    background: "#fff",
-    borderRadius: "12px",
-    border: "1px solid #e7e7e7",
-    boxShadow: "0 4px 15px rgba(0,0,0,0.06)",
-    textDecoration: "none",
-    color: "inherit",
-    cursor: "pointer",
-    transition: "transform 0.2s, box-shadow 0.2s"
-  }}
->
-  {equipo.photo ? (
-    <img
-      src={equipo.photo}
-      alt={`Escudo de ${equipo.name}`}
-      width="60"
-      height="60"
-      style={{ objectFit: "contain", flexShrink: 0 }}
-      onError={(e) => {
-        e.currentTarget.style.display = "none";
-      }}
-    />
-  ) : (
-    <span
-      style={{
-        width: "60px",
-        height: "60px",
-        borderRadius: "50%",
-        background: "#e5f5eb",
-        color: "#168447",
-        display: "grid",
-        placeItems: "center",
-        fontWeight: "bold",
-        flexShrink: 0
-      }}
-    >
-      {equipo.name?.charAt(0) || "E"}
-    </span>
-  )}
+            </div>
+          ) : (
+            <div className="equipos-grid-nuevo">
+              {equipos.map((equipo, indice) => (
+                <Link
+                  key={equipo.id}
+                  to={`/categorias/${nombreCategoria}/equipos/${equipo.id}`}
+                  className="equipo-tarjeta-nueva"
+                >
+                  <div className="equipo-tarjeta-cabecera">
+                    <span>EQUIPO PARTICIPANTE</span>
+                    <strong>{String(indice + 1).padStart(2, "0")}</strong>
+                  </div>
 
-  <div>
-    <small style={{ color: "#888" }}>
-      EQUIPO {indice + 1}
-    </small>
+                  <div className="equipo-tarjeta-cuerpo">
+                    <div className="equipo-escudo-contenedor">
+                      {equipo.photo ? (
+                        <img
+                          src={equipo.photo}
+                          alt={`Escudo de ${equipo.name}`}
+                          className="equipo-escudo-nuevo"
+                          onError={(e) => {
+                            e.currentTarget.style.display = "none";
+                            e.currentTarget.nextElementSibling.style.display = "grid";
+                          }}
+                        />
+                      ) : null}
 
-    <h3 style={{ margin: "5px 0", fontSize: "15px" }}>
-      {equipo.name}
-    </h3>
+                      <span
+                        className="equipo-escudo-fallback"
+                        style={{ display: equipo.photo ? "none" : "grid" }}
+                      >
+                        {equipo.name?.charAt(0)?.toUpperCase() || "E"}
+                      </span>
+                    </div>
 
-    <small style={{ color: "#168447", fontWeight: "bold" }}>
-      Ver perfil del equipo →
-    </small>
-  </div>
-</Link>
+                    <h3>{equipo.name || "Equipo sin nombre"}</h3>
+                    <span className="equipo-categoria-etiqueta">
+                      {nombre}
+                    </span>
 
-                ))}
-              </div>
-            )}
-          </>
-        )}
-      </section>
+                    <div className="equipo-consultar">
+                      VER PERFIL DEL EQUIPO
+                      <span>→</span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
+        </section>
 
-      <div className="categorias-eslogan">
-        <strong>Formando talentos, construyendo futuro.</strong>
+        <footer className="equipos-eslogan">
+          <strong>Formando talentos, construyendo futuro.</strong>
+          <p>LIGAS MUNICIPALES DE NAVOLATO</p>
+        </footer>
+
       </div>
-
     </main>
   );
 }

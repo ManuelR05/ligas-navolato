@@ -16,54 +16,82 @@ const categorias = [
 
 function Categorias() {
   return (
-    <main className="public-section categorias-pagina">
+    <main className="categorias-pagina">
 
-      <Link to="/" className="boton-volver">
-        ← Volver al inicio
-      </Link>
+      <div className="categorias-volver">
+        <Link to="/" className="boton-volver">
+          ← Volver al inicio
+        </Link>
+      </div>
 
-      <div className="categorias-encabezado">
-        <span>TEMPORADA 2026-2027</span>
+      <section className="categorias-encabezado">
+        <span>TEMPORADA OFICIAL 2026-2027</span>
         <h1>NUESTRAS CATEGORÍAS</h1>
         <p>
           Conoce las categorías que integran las Ligas Municipales
-          de Navolato y consulta toda su información deportiva.
+          de Navolato y consulta su información deportiva.
         </p>
-      </div>
+        <div className="categorias-linea"></div>
+      </section>
 
-      <div className="category-grid">
-        {categorias.map((categoria) => (
-          <Link
-            to={`/categorias/${categoria.ruta}`}
-            className="category-card categoria-moderna"
-            key={categoria.nombre}
-          >
-            <div className="categoria-superior">
-              <span>⚽</span>
-              <small>{categoria.numero}</small>
-            </div>
+      <section className="categorias-contenido">
+        <div className="categorias-contador">
+          <div>
+            <strong>10</strong>
+            <span>CATEGORÍAS</span>
+          </div>
+          <div>
+            <strong>2026-2027</strong>
+            <span>TEMPORADA</span>
+          </div>
+        </div>
 
-            <h2>{categoria.nombre}</h2>
+        <div className="category-grid categorias-grid-nuevo">
+          {categorias.map((categoria) => (
+            <Link
+              to={`/categorias/${categoria.ruta}`}
+              className="categoria-tarjeta-nueva"
+              key={categoria.nombre}
+            >
+              <div className="categoria-tarjeta-cabecera">
+                <span className="categoria-balón">⚽</span>
+                <span className="categoria-numero">
+                  {categoria.numero}
+                </span>
+              </div>
 
-            <div className="categoria-dato">
-              <small>AÑO DE NACIMIENTO</small>
-              <strong>{categoria.anio}</strong>
-            </div>
+              <div className="categoria-tarjeta-cuerpo">
+                <small className="categoria-etiqueta">
+                  CATEGORÍA OFICIAL
+                </small>
 
-            <div className="categoria-dato">
-              <small>RAMA</small>
-              <strong>{categoria.rama}</strong>
-            </div>
+                <h2>{categoria.nombre}</h2>
 
-            <div className="categoria-consultar">
-              Consultar categoría →
-            </div>
-          </Link>
-        ))}
-      </div>
+                <div className="categoria-info-nueva">
+                  <div>
+                    <span>AÑO DE NACIMIENTO</span>
+                    <strong>{categoria.anio}</strong>
+                  </div>
+
+                  <div>
+                    <span>RAMA</span>
+                    <strong>{categoria.rama}</strong>
+                  </div>
+                </div>
+
+                <div className="categoria-enlace-nuevo">
+                  CONSULTAR CATEGORÍA
+                  <span>→</span>
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <div className="categorias-eslogan">
         <strong>Formando talentos, construyendo futuro.</strong>
+        <p>LIGAS MUNICIPALES DE NAVOLATO</p>
       </div>
 
     </main>

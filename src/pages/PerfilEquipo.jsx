@@ -15,6 +15,18 @@ const nombresCategorias = {
   "prueba-tecnica": "PRUEBA TÉCNICA"
 };
 
+const estadisticas = [
+  { codigo: 0, nombre: "Puntos", corto: "PTS" },
+  { codigo: 1, nombre: "Juegos jugados", corto: "JJ" },
+  { codigo: 2, nombre: "Ganados", corto: "G" },
+  { codigo: 3, nombre: "Empatados", corto: "E" },
+  { codigo: 4, nombre: "Perdidos", corto: "P" },
+  { codigo: 5, nombre: "Goles a favor", corto: "GF" },
+  { codigo: 6, nombre: "Goles en contra", corto: "GC" },
+  { codigo: 7, nombre: "Diferencia de goles", corto: "DIF" },
+  { codigo: 8, nombre: "Aprovechamiento", corto: "%" }
+];
+
 function PerfilEquipo() {
   const { nombreCategoria, idEquipo } = useParams();
   const nombreCategoriaCompleto = nombresCategorias[nombreCategoria];
@@ -64,7 +76,7 @@ function PerfilEquipo() {
         }
       } catch (err) {
         if (activo) {
-          setError(err.message);
+          setError(err.message || "Ocurrió un error al consultar el equipo.");
         }
       } finally {
         if (activo) {
@@ -87,150 +99,138 @@ function PerfilEquipo() {
 
   if (!nombreCategoriaCompleto) {
     return (
-      <main className="public-section">
-        <h2>Categoría no encontrada</h2>
-        <Link to="/categorias">Volver a categorías</Link>
+      <main className="perfil-equipo-pagina">
+        <div className="perfil-estado">
+          <h2>Categoría no encontrada</h2>
+          <Link to="/categorias">Volver a categorías</Link>
+        </div>
       </main>
     );
   }
 
   return (
-    <main className="public-section detalle-categoria">
-      <Link
-        to={`/categorias/${nombreCategoria}/equipos`}
-        className="boton-volver"
-      >
-        ← Volver a equipos
-      </Link>
+    <main className="perfil-equipo-pagina">
+      <div className="perfil-equipo-contenedor">
 
-      <section className="detalle-encabezado">
-        <span>TEMPORADA 2026-2027</span>
-        <h1>PERFIL DEL EQUIPO</h1>
-        <h2>{nombreCategoriaCompleto.toUpperCase()}</h2>
-      </section>
+        <Link
+          to={`/categorias/${nombreCategoria}/equipos`}
+          className="perfil-volver"
+        >
+          ← Volver a equipos
+        </Link>
 
-      {cargando ? (
-        <p style={{ textAlign: "center", marginTop: "35px" }}>
-          Consultando información del equipo...
-        </p>
-      ) : error ? (
-        <p style={{ textAlign: "center", color: "#c9232b", marginTop: "35px" }}>
-          {error}
-        </p>
-      ) : equipo ? (
-        <>
-          <section
-            style={{
-              background: "#fff",
-              borderRadius: "14px",
-              padding: "30px 20px",
-              marginTop: "30px",
-              textAlign: "center",
-              border: "1px solid #e7e7e7",
-              boxShadow: "0 4px 15px rgba(0,0,0,0.06)"
-            }}
-          >
-            {equipo.photo && (
-              <img
-                src={equipo.photo}
-                alt={`Escudo de ${equipo.name}`}
-                style={{
-                  width: "115px",
-                  height: "115px",
-                  objectFit: "contain",
-                  marginBottom: "15px"
-                }}
-              />
-            )}
+        <header className="perfil-encabezado">
+          <span>TEMPORADA OFICIAL 2026-2027</span>
+          <h1>PERFIL DEL EQUIPO</h1>
+          <h2>{nombreCategoriaCompleto.toUpperCase()}</h2>
+          <div className="perfil-linea"></div>
+        </header>
 
-            <h2 style={{
-  margin: "5px 0",
-  fontSize: "28px",
-  color: "#173b2b",
-  fontWeight: "800"
-}}>
-  {equipo.name}
-</h2>
-
-            <p style={{ color: "#777", margin: "8px 0" }}>
-              {nombreCategoriaCompleto} · Temporada 2026-2027
-            </p>
-          </section>
-
-          <section style={{ marginTop: "30px" }}>
-            <h2 className="detalle-titulo">
-              📊 Estadísticas del equipo
-            </h2>
-
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(125px, 1fr))",
-                gap: "14px",
-                marginTop: "20px"
-              }}
-            >
-              {[
-                { codigo: 0, nombre: "Puntos" },
-                { codigo: 1, nombre: "Jugados" },
-                { codigo: 2, nombre: "Ganados" },
-                { codigo: 3, nombre: "Empatados" },
-                { codigo: 4, nombre: "Perdidos" },
-                { codigo: 5, nombre: "Goles a favor" },
-                { codigo: 6, nombre: "Goles en contra" },
-                { codigo: 7, nombre: "Diferencia" },
-                { codigo: 8, nombre: "Aprovechamiento" }
-              ].map((estadistica) => {
-                const dato = equipo.tableData?.find(
-                  (item) => Number(item.cod) === estadistica.codigo
-                );
-
-                return (
-                  <article
-                    key={estadistica.codigo}
-                    style={{
-                      background: "#fff",
-                      border: "1px solid #e7e7e7",
-                      borderRadius: "12px",
-                      padding: "20px 12px",
-                      textAlign: "center",
-                      boxShadow: "0 4px 12px rgba(0,0,0,0.04)"
+        {cargando ? (
+          <div className="perfil-estado">
+            <div className="perfil-spinner"></div>
+            <p>Consultando información del equipo en Copa Fácil...</p>
+          </div>
+        ) : error ? (
+          <div className="perfil-estado perfil-error">
+            <h3>No fue posible cargar el perfil</h3>
+            <p>{error}</p>
+          </div>
+        ) : equipo ? (
+          <>
+            <section className="perfil-equipo-portada">
+              <div className="perfil-equipo-escudo">
+                {equipo.photo ? (
+                  <img
+                    src={equipo.photo}
+                    alt={`Escudo de ${equipo.name}`}
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                      e.currentTarget.nextElementSibling.style.display = "grid";
                     }}
-                  >
-                    <strong style={{ fontSize: "27px", color: "#168447" }}>
-                      {dato?.value ?? "0"}
-                      {estadistica.codigo === 8 ? "%" : ""}
-                    </strong>
+                  />
+                ) : null}
 
-                    <p style={{ margin: "7px 0 0", color: "#666" }}>
-                      {estadistica.nombre}
-                    </p>
-                  </article>
-                );
-              })}
-            </div>
-          </section>
+                <span
+                  className="perfil-escudo-fallback"
+                  style={{ display: equipo.photo ? "none" : "grid" }}
+                >
+                  {equipo.name?.charAt(0)?.toUpperCase() || "E"}
+                </span>
+              </div>
 
-          <section
-            style={{
-              marginTop: "30px",
-              background: "#fff",
-              border: "1px solid #e7e7e7",
-              borderRadius: "12px",
-              padding: "24px"
-            }}
-          >
-            <h2 className="detalle-titulo">👥 Plantilla de jugadores</h2>
-            <p style={{ color: "#666", textAlign: "center" }}>
-              La plantilla estará disponible cuando se registren los
-              jugadores del equipo.
-            </p>
-          </section>
-        </>
-      ) : null}
+              <div className="perfil-equipo-identidad">
+                <span>EQUIPO PARTICIPANTE</span>
+                <h2>{equipo.name || "Equipo sin nombre"}</h2>
+                <p>
+                  {nombreCategoriaCompleto} · Temporada 2026-2027
+                </p>
+                <span className="perfil-equipo-oficial">
+                  LIGAS MUNICIPALES DE NAVOLATO
+                </span>
+              </div>
+            </section>
 
-      <div className="categorias-eslogan">
-        <strong>Formando talentos, construyendo futuro.</strong>
+            <section className="perfil-seccion-estadisticas">
+              <div className="perfil-titulo-seccion">
+                <div>
+                  <span>RENDIMIENTO DEPORTIVO</span>
+                  <h2>Estadísticas del equipo</h2>
+                </div>
+                <span className="perfil-etiqueta-fuente">
+                  COPA FÁCIL
+                </span>
+              </div>
+
+              <div className="perfil-estadisticas-grid">
+                {estadisticas.map((estadistica) => {
+                  const dato = equipo.tableData?.find(
+                    (item) => Number(item.cod) === estadistica.codigo
+                  );
+
+                  return (
+                    <article
+                      className="perfil-estadistica-card"
+                      key={estadistica.codigo}
+                    >
+                      <span>{estadistica.corto}</span>
+                      <strong>
+                        {dato?.value ?? "0"}
+                        {estadistica.codigo === 8 ? "%" : ""}
+                      </strong>
+                      <small>{estadistica.nombre}</small>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+
+            <section className="perfil-plantilla">
+              <div className="perfil-titulo-seccion">
+                <div>
+                  <span>INTEGRANTES DEL EQUIPO</span>
+                  <h2>Plantilla de jugadores</h2>
+                </div>
+              </div>
+
+              <div className="perfil-plantilla-vacia">
+                <span>⚽</span>
+                <h3>Información de plantilla</h3>
+                <p>
+                  La plantilla de jugadores estará disponible
+                  cuando se consulte la información correspondiente
+                  de Copa Fácil.
+                </p>
+              </div>
+            </section>
+          </>
+        ) : null}
+
+        <footer className="perfil-eslogan">
+          <strong>Formando talentos, construyendo futuro.</strong>
+          <p>LIGAS MUNICIPALES DE NAVOLATO</p>
+        </footer>
+
       </div>
     </main>
   );

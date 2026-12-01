@@ -17,7 +17,6 @@ const categorias = {
 
 function TablaPosiciones() {
   const { nombreCategoria } = useParams();
-
   const nombre = categorias[nombreCategoria];
 
   const [tabla, setTabla] = useState(null);
@@ -57,15 +56,10 @@ function TablaPosiciones() {
         if (activo) {
           setTabla(resultado.data);
         }
-
       } catch (err) {
-        if (activo) {
-          setError(err.message);
-        }
+        if (activo) setError(err.message);
       } finally {
-        if (activo) {
-          setCargando(false);
-        }
+        if (activo) setCargando(false);
       }
     }
 
@@ -76,117 +70,197 @@ function TablaPosiciones() {
     };
   }, [nombreCategoria, nombre]);
 
+  const obtenerDato = (equipo, cod) => {
+    const dato = (equipo.tableData || []).find(
+      (item) => String(item.cod) === String(cod)
+    );
+
+    return dato?.value ?? "0";
+  };
+
   return (
-    <main className="public-section">
+    <main className="public-section tabla-institucional">
 
       <Link
         to={`/categorias/${nombreCategoria}`}
-        className="boton-volver"
+        className="tabla-volver"
       >
-        ← Volver a {nombre}
+        <span>←</span> Volver a {nombre}
       </Link>
 
-      <section className="detalle-encabezado">
-        <span>TEMPORADA 2026-2027</span>
-        <h1>{nombre?.toUpperCase() || "CATEGORÍA"}</h1>
-        <p>Tabla de posiciones · Primera Fase</p>
-        <p>Clasificación oficial de Copa Fácil.</p>
+      <section className="tabla-portada">
+        <div className="tabla-portada-contenido">
+          <span className="tabla-temporada">
+            LIGAS MUNICIPALES DE NAVOLATO
+          </span>
+
+          <span className="tabla-temporada-secundaria">
+            TEMPORADA 2026–2027
+          </span>
+
+          <h1>{nombre?.toUpperCase() || "CATEGORÍA"}</h1>
+
+          <div className="tabla-linea-decorativa" />
+
+          <p>CLASIFICACIÓN OFICIAL</p>
+
+          <span className="tabla-fase">
+            PRIMERA FASE · TABLA DE POSICIONES
+          </span>
+        </div>
+
+        <div className="tabla-portada-icono">
+          <span>🏆</span>
+        </div>
       </section>
 
       {cargando ? (
-        <p>Consultando equipos y clasificación...</p>
+        <div className="tabla-estado">
+          <div className="tabla-spinner" />
+          <h3>Consultando clasificación</h3>
+          <p>Obteniendo información oficial de Copa Fácil...</p>
+        </div>
       ) : error ? (
-        <div className="panel">
+        <div className="tabla-estado tabla-error">
+          <span>!</span>
+          <h3>No fue posible cargar la clasificación</h3>
           <p>{error}</p>
         </div>
       ) : (
         <>
-          <h2 className="detalle-titulo">
-            Clasificación general
-          </h2>
+          <section className="tabla-resumen">
+            <div>
+              <span className="tabla-resumen-etiqueta">
+                COMPETENCIA
+              </span>
+              <strong>{nombre}</strong>
+            </div>
 
-          <p>
-            Equipos participantes: {tabla.teams.length}
-          </p>
+            <div>
+              <span className="tabla-resumen-etiqueta">
+                EQUIPOS PARTICIPANTES
+              </span>
+              <strong>{tabla.teams.length}</strong>
+            </div>
+
+            <div>
+              <span className="tabla-resumen-etiqueta">
+                TEMPORADA
+              </span>
+              <strong>2026–2027</strong>
+            </div>
+          </section>
+
+          <div className="tabla-seccion-titulo">
+            <div>
+              <span>COMPETICIÓN OFICIAL</span>
+              <h2>Tabla de posiciones</h2>
+            </div>
+
+            <span className="tabla-en-vivo">
+              <i />
+              COPA FÁCIL
+            </span>
+          </div>
 
           {tabla.teams.length === 0 ? (
-            <p>
-              Todavía no hay equipos registrados en esta categoría.
-            </p>
-          ) : (
-            <div style={{ overflowX: "auto" }}>
-              <table
-                style={{
-                  width: "100%",
-                  borderCollapse: "collapse",
-                  minWidth: "750px"
-                }}
-              >
-                <thead>
-                  <tr>
-                    <th>Pos.</th>
-                    <th style={{ textAlign: "left" }}>Equipo</th>
-
-                    {tabla.header.map((columna) => (
-                      <th key={columna.cod}>
-                        {columna.title1}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-
-                <tbody>
-                  {tabla.teams.map((equipo, index) => (
-                    <tr key={equipo.id}>
-                      <td>{index + 1}</td>
-
-                      <td
-                        style={{
-                          textAlign: "left",
-                          whiteSpace: "nowrap"
-                        }}
-                      >
-                        <img
-                          src={equipo.photo}
-                          alt=""
-                          width="30"
-                          height="30"
-                          style={{
-                            verticalAlign: "middle",
-                            marginRight: "8px",
-                            objectFit: "contain"
-                          }}
-                        />
-
-                        <strong>{equipo.name}</strong>
-                      </td>
-
-                      {tabla.header.map((columna) => {
-                        const dato = (equipo.tableData || []).find(
-                          (item) =>
-                            String(item.cod) === String(columna.cod)
-                        );
-
-                        return (
-                          <td key={columna.cod}>
-                            {dato?.value ?? "0"}
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="tabla-estado">
+              <span>⚽</span>
+              <h3>Sin equipos registrados</h3>
+              <p>
+                Todavía no hay equipos registrados en esta categoría.
+              </p>
             </div>
+          ) : (
+            <>
+              <p className="tabla-instruccion">
+                En celulares, desliza la tabla horizontalmente para consultar
+                todas las estadísticas.
+              </p>
+
+              <div className="tabla-desktop">
+                <div className="tabla-scroll">
+                  <table className="tabla-deportiva">
+                    <thead>
+                      <tr>
+                        <th className="tabla-col-pos">POS.</th>
+                        <th className="tabla-col-equipo">EQUIPO</th>
+
+                        {tabla.header.map((columna) => (
+                          <th key={columna.cod} title={columna.title2}>
+                            {columna.title1}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      {tabla.teams.map((equipo, index) => (
+                        <tr
+                          key={equipo.id}
+                          className={
+                            index < 3
+                              ? `tabla-puesto-${index + 1}`
+                              : ""
+                          }
+                        >
+                          <td className="tabla-posicion">
+                            <strong>{index + 1}</strong>
+                          </td>
+
+                          <td className="tabla-nombre-equipo">
+                            {equipo.photo && (
+                              <img
+                                src={equipo.photo}
+                                alt=""
+                                onError={(e) => {
+                                  e.currentTarget.style.display = "none";
+                                }}
+                              />
+                            )}
+                            <strong>{equipo.name}</strong>
+                          </td>
+
+                          {tabla.header.map((columna) => (
+                            <td
+                              key={columna.cod}
+                              className={
+                                String(columna.cod) === "0"
+                                  ? "tabla-puntos"
+                                  : ""
+                              }
+                            >
+                              {obtenerDato(equipo, columna.cod)}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="tabla-leyenda">
+                <span><strong>Pts:</strong> Puntos</span>
+                <span><strong>J:</strong> Juegos</span>
+                <span><strong>G:</strong> Ganados</span>
+                <span><strong>E:</strong> Empates</span>
+                <span><strong>P:</strong> Perdidos</span>
+                <span><strong>GF:</strong> Goles a favor</span>
+                <span><strong>GC:</strong> Goles en contra</span>
+                <span><strong>DIF:</strong> Diferencia de goles</span>
+                <span><strong>%:</strong> Aprovechamiento</span>
+              </div>
+            </>
           )}
         </>
       )}
 
-      <div className="categorias-eslogan">
-        <strong>
-          Formando talentos, construyendo futuro.
-        </strong>
-      </div>
+      <footer className="tabla-pie">
+        <strong>LIGAS NAVOLATO</strong>
+        <span>Formando talentos, construyendo futuro.</span>
+        <small>Temporada 2026–2027</small>
+      </footer>
 
     </main>
   );

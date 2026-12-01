@@ -3447,3 +3447,125 @@
     font-size: 6px;
   }
 }
+
+/* =====================================
+   IDENTIDAD INSTITUCIONAL - PORTADA
+   LIGAS MUNICIPALES DE NAVOLATO
+===================================== */
+
+.public-logos-institucional {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 25px;
+}
+
+.logo-institucional {
+  width: 125px;
+  height: 90px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.logo-imden {
+  width: 160px;
+}
+
+.logo-gobierno {
+  width: 115px;
+}
+
+.public-logos-institucional .public-brand {
+  justify-content: center;
+  flex: 1;
+}
+
+.public-logos-institucional .public-brand h2 {
+  margin: 0;
+  text-align: center;
+}
+
+.public-logos-institucional .public-brand small {
+  display: block;
+  text-align: center;
+}
+
+/* ACOMODO DEL ENCABEZADO */
+
+.public-header {
+  flex-direction: row;
+  justify-content: center;
+}
+
+.public-nav {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 700px) {
+
+  .public-header {
+    padding: 12px 10px;
+    gap: 12px;
+  }
+
+  .public-logos-institucional {
+    width: calc(100% - 55px);
+    gap: 5px;
+    justify-content: space-between;
+  }
+
+  .logo-institucional {
+    width: 60px;
+    height: 64px;
+  }
+
+  .logo-imden {
+    width: 72px;
+  }
+
+  .logo-gobierno {
+    width: 66px;
+  }
+
+  .public-logos-institucional .public-brand {
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .public-logos-institucional .public-logo {
+    width: 43px;
+    height: 43px;
+  }
+
+  .public-logos-institucional .public-brand h2 {
+    font-size: 12px;
+    margin: 0;
+    letter-spacing: 0;
+  }
+
+  .public-logos-institucional .public-brand small {
+    font-size: 7px;
+  }
+
+}
+
+@media (max-width: 380px) {
+  .logo-imden {
+    width: 72px;
+  }
+
+  .logo-gobierno {
+    width: 66px;
+  }
+
+  .public-logos-institucional .public-brand h2 {
+    font-size: 10px;
+  }
+}

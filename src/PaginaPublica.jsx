@@ -4,6 +4,8 @@ import "./PaginaPublica.css";
 import logo from "./assets/logo-ligas-navolato.png";
 import portada from "./assets/portada-ligas-navolato.png";
 import { Link } from "react-router-dom";
+import logoImden from "./assets/imden.png";
+import logoGobierno from "./assets/gobierno-navolato.png";
 
 function PaginaPublica() {
   const [menuAbierto, setMenuAbierto] = useState(false);
@@ -13,17 +15,34 @@ function PaginaPublica() {
   return (
     <div className="pagina-publica">
       <header className="public-header">
-        <div className="public-brand">
-          <img
-            src={logo}
-            alt="Logotipo oficial de Ligas Navolato"
-            className="public-logo"
-          />
-          <div>
-            <h2>LIGAS NAVOLATO</h2>
-            <small>FÚTBOL INFANTIL Y JUVENIL</small>
-          </div>
-        </div>
+       <div className="public-logos-institucional">
+
+  <img
+    src={logoImden}
+    alt="IMDEN - Instituto Municipal de Cultura Física y Deporte de Navolato"
+    className="logo-institucional logo-imden"
+  />
+
+  <div className="public-brand">
+    <img
+      src={logo}
+      alt="Logotipo oficial de Ligas Navolato"
+      className="public-logo"
+    />
+
+    <div>
+      <h2>LIGAS NAVOLATO</h2>
+      <small>FÚTBOL INFANTIL Y JUVENIL</small>
+    </div>
+  </div>
+
+  <img
+    src={logoGobierno}
+    alt="Gobierno de Navolato 2024-2027"
+    className="logo-institucional logo-gobierno"
+  />
+
+</div>
 
         <button
           type="button"

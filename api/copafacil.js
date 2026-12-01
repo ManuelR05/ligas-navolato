@@ -20,6 +20,7 @@ export default async function handler(req, res) {
   }
 
   const apiKey = process.env.COPAFACIL_API_KEY;
+  console.log("¿Copa Fácil API Key disponible?:", Boolean(apiKey));
 
   if (!apiKey) {
     return res.status(500).json({
@@ -69,7 +70,81 @@ export default async function handler(req, res) {
   }
 
   try {
-    // Consultar las etapas del torneo seleccionado.
+
+    // ==========================================
+    // 1. CONSULTAR CAMPOS DISPONIBLES DE JUGADORES
+    // ==========================================
+
+    if (tipo === "claves-jugadores") {
+      const consulta = await consultarCopaFacil("/players/keys");
+
+      return res.status(200).json({
+        upstreamStatus: consulta.status,
+        test: "Campos disponibles de jugadores",
+        categoria,
+        tournamentId,
+        data: consulta.data
+      });
+    }
+
+    // ==========================================
+    // 2. CONSULTAR JUGADORES DE UN EQUIPO
+    // ==========================================
+
+    if (tipo === "jugadores") {
+      const teamId = req.query.equipo;
+
+      if (!teamId) {
+        return res.status(400).json({
+          error: "Falta indicar el ID del equipo"
+        });
+      }
+
+      // Consultar primero las columnas disponibles.
+      const consultaClaves = await consultarCopaFacil("/players/keys");
+
+      if (consultaClaves.status !== 200) {
+        return res.status(200).json({
+          upstreamStatus: consultaClaves.status,
+          error: "No se pudieron consultar los campos de jugadores",
+          data: consultaClaves.data
+        });
+      }
+
+      const claves = Array.isArray(consultaClaves.data?.header)
+        ? consultaClaves.data.header
+        : [];
+
+      // Construir los parámetros para consultar el equipo.
+      const parametros = new URLSearchParams();
+
+      parametros.append("team", teamId);
+      parametros.append("staff", "false");
+
+      claves.forEach((campo) => {
+        if (campo.key) {
+          parametros.append("key", campo.key);
+        }
+      });
+
+      const endpoint = `/players?${parametros.toString()}`;
+
+      const consultaJugadores = await consultarCopaFacil(endpoint);
+
+      return res.status(200).json({
+        upstreamStatus: consultaJugadores.status,
+        test: "Jugadores del equipo",
+        categoria,
+        tournamentId,
+        teamId,
+        data: consultaJugadores.data
+      });
+    }
+
+    // ==========================================
+    // 3. CONSULTAR ETAPAS DEL TORNEO
+    // ==========================================
+
     const consultaEtapas = await consultarCopaFacil("/stages");
 
     if (consultaEtapas.status !== 200) {
@@ -112,12 +187,17 @@ export default async function handler(req, res) {
       });
     }
 
+    // ==========================================
+    // 4. JORNADAS, PARTIDOS Y TABLA
+    // ==========================================
+
     let endpoint = "";
     let nombreConsulta = "";
 
     if (tipo === "jornadas") {
       endpoint = `/stages/${encodeURIComponent(stageId)}/rounds`;
       nombreConsulta = "Jornadas de la competencia";
+
     } else if (tipo === "partidos") {
       const roundId = req.query.jornada;
 
@@ -132,9 +212,11 @@ export default async function handler(req, res) {
         `/rounds/${encodeURIComponent(roundId)}/matchs`;
 
       nombreConsulta = "Partidos de la jornada";
+
     } else if (tipo === "tabla") {
       endpoint = `/stages/${encodeURIComponent(stageId)}/table`;
       nombreConsulta = "Tabla de posiciones";
+
     } else {
       return res.status(400).json({
         error: "Tipo de consulta no válido"
@@ -153,6 +235,8 @@ export default async function handler(req, res) {
     });
 
   } catch (error) {
+    console.error("Error Copa Fácil:", error);
+
     return res.status(500).json({
       error: "No fue posible conectar con Copa Fácil"
     });

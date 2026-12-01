@@ -14,8 +14,7 @@ const categorias = {
   "prueba-tecnica": {
     nombre: "PRUEBA TÉCNICA",
     anio: "—",
-    rama: "Pruebas",
-    copafacilId: "-9ctel@f14z"
+    rama: "Pruebas"
   }
 };
 
@@ -43,6 +42,7 @@ function DetalleCategoria() {
 
   return (
     <main className="public-section detalle-categoria">
+
       <Link to="/categorias" className="boton-volver">
         ← Volver a categorías
       </Link>
@@ -50,10 +50,16 @@ function DetalleCategoria() {
       <section className="detalle-encabezado">
         <span>TEMPORADA 2026-2027</span>
         <h1>{categoria.nombre.toUpperCase()}</h1>
+
         <div className="detalle-datos">
-          <p>Año de nacimiento: <strong>{categoria.anio}</strong></p>
-          <p>Rama: <strong>{categoria.rama}</strong></p>
+          <p>
+            Año de nacimiento: <strong>{categoria.anio}</strong>
+          </p>
+          <p>
+            Rama: <strong>{categoria.rama}</strong>
+          </p>
         </div>
+
         <p>Información deportiva oficial de esta categoría.</p>
       </section>
 
@@ -63,20 +69,23 @@ function DetalleCategoria() {
 
       <div className="detalle-grid">
         {secciones.map((seccion) => {
-          const esPrueba = nombreCategoria === "prueba-tecnica";
-          const esTabla =
-            esPrueba && seccion.nombre === "Tabla de posiciones";
+          const esTabla = seccion.nombre === "Tabla de posiciones";
+          const esEquipos = seccion.nombre === "Equipos participantes";
           const esResultados =
-            esPrueba && seccion.nombre === "Resultados";
+            seccion.nombre === "Resultados" ||
+            seccion.nombre === "Calendario de partidos";
 
           const contenido = (
             <>
               <span className="detalle-icono">{seccion.icono}</span>
               <h3>{seccion.nombre}</h3>
               <p>{seccion.descripcion}</p>
+
               <div className="detalle-proximamente">
                 {esTabla
                   ? "Consultar clasificación →"
+                  : esEquipos
+                  ? "Consultar equipos →"
                   : esResultados
                   ? "Consultar jornadas y resultados →"
                   : "Información próximamente"}
@@ -84,12 +93,14 @@ function DetalleCategoria() {
             </>
           );
 
-          if (esTabla || esResultados) {
+          if (esTabla || esResultados || esEquipos) {
             return (
               <Link
                 to={
                   esTabla
                     ? `/categorias/${nombreCategoria}/tabla`
+                    : esEquipos
+                    ? `/categorias/${nombreCategoria}/equipos`
                     : `/categorias/${nombreCategoria}/resultados`
                 }
                 className="detalle-tarjeta"
@@ -112,6 +123,7 @@ function DetalleCategoria() {
       <div className="categorias-eslogan">
         <strong>Formando talentos, construyendo futuro.</strong>
       </div>
+
     </main>
   );
 }

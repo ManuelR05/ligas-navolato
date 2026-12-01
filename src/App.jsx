@@ -23,6 +23,8 @@ import DetallePublicacion from "./pages/DetallePublicacion";
 import AdminComentarios from "./pages/AdminComentarios";
 import TablaPosiciones from "./pages/TablaPosiciones";
 import JornadasResultados from "./pages/JornadasResultados";
+import EquiposCategoria from "./pages/EquiposCategoria";
+import PerfilEquipo from "./pages/PerfilEquipo";
 
 function PanelAdmin() {
   const [seccion, setSeccion] = useState("Inicio");
@@ -323,6 +325,14 @@ function App() {
 <Route
   path="/categorias/:nombreCategoria/tabla"
   element={<TablaPosiciones />}
+/>
+<Route
+  path="/categorias/:nombreCategoria/equipos"
+  element={<EquiposCategoria />}
+/>
+<Route
+  path="/categorias/:nombreCategoria/equipos/:idEquipo"
+  element={<PerfilEquipo />}
 />
 <Route
   path="/categorias/:nombreCategoria/resultados"

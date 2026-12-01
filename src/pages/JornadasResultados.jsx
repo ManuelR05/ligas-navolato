@@ -1,21 +1,55 @@
 
 import { useEffect, useState } from "react";
+import { useParams, Link } from "react-router-dom";
+
+const nombresCategorias = {
+  panalitos: "Pañalitos",
+  chupones: "Chupones",
+  pandas: "Pandas",
+  osos: "Osos",
+  infantil: "Infantil",
+  "juvenil-a": "Juvenil A",
+  "juvenil-b": "Juvenil B",
+  "juvenil-c": "Juvenil C",
+  "libre-femenil": "Libre Femenil",
+  "prueba-tecnica": "PRUEBA TÉCNICA"
+};
 
 function JornadasResultados() {
+  const { nombreCategoria } = useParams();
+  const nombre = nombresCategorias[nombreCategoria];
+
   const [jornadas, setJornadas] = useState([]);
   const [jornadaSeleccionada, setJornadaSeleccionada] = useState("");
   const [partidos, setPartidos] = useState([]);
   const [escudos, setEscudos] = useState({});
+
   const [cargandoJornadas, setCargandoJornadas] = useState(true);
   const [cargandoPartidos, setCargandoPartidos] = useState(false);
   const [error, setError] = useState("");
 
+  // Consultar jornadas y equipos de la categoría seleccionada.
   useEffect(() => {
+    let activo = true;
+
     async function iniciar() {
+      setCargandoJornadas(true);
+      setJornadas([]);
+      setJornadaSeleccionada("");
+      setPartidos([]);
+      setEscudos({});
+      setError("");
+
       try {
+        if (!nombre) {
+          throw new Error("Categoría no encontrada.");
+        }
+
+        const categoria = encodeURIComponent(nombreCategoria);
+
         const [respuestaJornadas, respuestaTabla] = await Promise.all([
-          fetch("/api/copafacil?tipo=jornadas"),
-          fetch("/api/copafacil?tipo=tabla")
+          fetch(`/api/copafacil?categoria=${categoria}&tipo=jornadas`),
+          fetch(`/api/copafacil?categoria=${categoria}&tipo=tabla`)
         ]);
 
         const [resultadoJornadas, resultadoTabla] = await Promise.all([
@@ -23,66 +57,114 @@ function JornadasResultados() {
           respuestaTabla.json()
         ]);
 
-        if (resultadoJornadas.upstreamStatus !== 200) {
-          throw new Error("No se pudieron consultar las jornadas.");
+        if (
+          !respuestaJornadas.ok ||
+          resultadoJornadas.upstreamStatus !== 200
+        ) {
+          throw new Error(
+            resultadoJornadas.error ||
+            "No se pudieron consultar las jornadas."
+          );
         }
 
-        setJornadas(resultadoJornadas.data || []);
+        if (activo) {
+          const listaJornadas = Array.isArray(resultadoJornadas.data)
+            ? resultadoJornadas.data
+            : [];
 
-        if (resultadoTabla.upstreamStatus === 200) {
-          const fotos = {};
+          setJornadas(listaJornadas);
 
-          (resultadoTabla.data?.teams || []).forEach((equipo) => {
-            if (equipo.id && equipo.photo) {
-              fotos[equipo.id] = equipo.photo;
-            }
-          });
+          if (
+            resultadoTabla.upstreamStatus === 200 &&
+            Array.isArray(resultadoTabla.data?.teams)
+          ) {
+            const fotos = {};
 
-          setEscudos(fotos);
+            resultadoTabla.data.teams.forEach((equipo) => {
+              if (equipo.id && equipo.photo) {
+                fotos[equipo.id] = equipo.photo;
+              }
+            });
+
+            setEscudos(fotos);
+          }
+
+          if (listaJornadas.length > 0) {
+            setJornadaSeleccionada(String(listaJornadas[0].id));
+          }
         }
 
-        if (resultadoJornadas.data?.length > 0) {
-          setJornadaSeleccionada(resultadoJornadas.data[0].id);
-        }
       } catch (err) {
-        setError(err.message);
+        if (activo) {
+          setError(err.message);
+        }
       } finally {
-        setCargandoJornadas(false);
+        if (activo) {
+          setCargandoJornadas(false);
+        }
       }
     }
 
     iniciar();
-  }, []);
 
+    return () => {
+      activo = false;
+    };
+  }, [nombreCategoria, nombre]);
+
+  // Consultar los partidos de la jornada seleccionada.
   useEffect(() => {
-    if (!jornadaSeleccionada) return;
+    if (!jornadaSeleccionada || !nombre) {
+      setPartidos([]);
+      return;
+    }
+
+    let activo = true;
 
     async function cargarPartidos() {
       setCargandoPartidos(true);
+      setPartidos([]);
       setError("");
 
       try {
+        const categoria = encodeURIComponent(nombreCategoria);
+
         const respuesta = await fetch(
-          `/api/copafacil?tipo=partidos&jornada=${encodeURIComponent(jornadaSeleccionada)}`
+          `/api/copafacil?categoria=${categoria}&tipo=partidos&jornada=${encodeURIComponent(jornadaSeleccionada)}`
         );
 
         const resultado = await respuesta.json();
 
-        if (resultado.upstreamStatus !== 200) {
-          throw new Error("No se pudieron consultar los partidos.");
+        if (!respuesta.ok || resultado.upstreamStatus !== 200) {
+          throw new Error(
+            resultado.error || "No se pudieron consultar los partidos."
+          );
         }
 
-        setPartidos(resultado.data || []);
+        if (activo) {
+          setPartidos(
+            Array.isArray(resultado.data) ? resultado.data : []
+          );
+        }
+
       } catch (err) {
-        setPartidos([]);
-        setError(err.message);
+        if (activo) {
+          setPartidos([]);
+          setError(err.message);
+        }
       } finally {
-        setCargandoPartidos(false);
+        if (activo) {
+          setCargandoPartidos(false);
+        }
       }
     }
 
     cargarPartidos();
-  }, [jornadaSeleccionada]);
+
+    return () => {
+      activo = false;
+    };
+  }, [jornadaSeleccionada, nombreCategoria, nombre]);
 
   function Escudo({ equipo }) {
     const foto = escudos[equipo?.id];
@@ -107,89 +189,152 @@ function JornadasResultados() {
     );
   }
 
+  if (!nombre) {
+    return (
+      <main style={estilos.contenedor}>
+        <h2>Categoría no encontrada</h2>
+        <Link to="/categorias">Volver a categorías</Link>
+      </main>
+    );
+  }
+
   return (
     <main style={estilos.contenedor}>
+
+      <Link
+        to={`/categorias/${nombreCategoria}`}
+        className="boton-volver"
+        style={{ display: "inline-block", marginBottom: "25px" }}
+      >
+        ← Volver a {nombre}
+      </Link>
+
       <header style={estilos.encabezado}>
         <div style={estilos.balon}>⚽</div>
-        <span style={estilos.temporada}>TEMPORADA 2026-2027</span>
-        <h1 style={estilos.titulo}>Jornadas y resultados</h1>
+        <span style={estilos.temporada}>
+          TEMPORADA 2026-2027
+        </span>
+
+        <h1 style={estilos.titulo}>
+          {nombre.toUpperCase()}
+        </h1>
+
+        <h2 style={estilos.subtituloTitulo}>
+          Jornadas y resultados
+        </h2>
+
         <p style={estilos.subtitulo}>
-          Sigue los encuentros y resultados de la competencia.
+          Calendario oficial de la competencia.
         </p>
       </header>
 
       <section style={estilos.selectorSeccion}>
-        <label htmlFor="selector-jornada" style={estilos.etiqueta}>
+        <label
+          htmlFor="selector-jornada"
+          style={estilos.etiqueta}
+        >
           Selecciona una jornada
         </label>
 
         {cargandoJornadas ? (
           <p>Cargando jornadas...</p>
-        ) : (
+        ) : jornadas.length > 0 ? (
           <select
             id="selector-jornada"
             value={jornadaSeleccionada}
-            onChange={(e) => setJornadaSeleccionada(e.target.value)}
+            onChange={(e) =>
+              setJornadaSeleccionada(e.target.value)
+            }
             style={estilos.selector}
           >
             {jornadas.map((jornada) => (
-              <option key={jornada.id} value={jornada.id}>
+              <option key={jornada.id} value={String(jornada.id)}>
                 {jornada.title}
               </option>
             ))}
           </select>
+        ) : (
+          <p style={estilos.mensaje}>
+            Todavía no hay jornadas registradas en esta categoría.
+          </p>
         )}
       </section>
 
-      {error && <p style={estilos.error}>{error}</p>}
+      {error && (
+        <p style={estilos.error}>{error}</p>
+      )}
 
       <section style={estilos.listaPartidos}>
         {cargandoPartidos ? (
-          <p style={estilos.mensaje}>Cargando encuentros...</p>
+          <p style={estilos.mensaje}>
+            Cargando encuentros...
+          </p>
         ) : (
           <>
             {partidos.map((partido, indice) => {
-              const finalizado = partido.status === "STATUS_FINISHED";
+              const finalizado =
+                partido.status === "STATUS_FINISHED";
+
               const local = partido.teams?.team_1;
               const visitante = partido.teams?.team_2;
 
               return (
-                <article key={partido.id} style={estilos.tarjeta}>
+                <article
+                  key={partido.id}
+                  style={estilos.tarjeta}
+                >
                   <div style={estilos.tarjetaEncabezado}>
                     <span>ENCUENTRO {indice + 1}</span>
+
                     <span
                       style={{
                         ...estilos.estado,
-                        background: finalizado ? "#e5f5eb" : "#fff3d9",
-                        color: finalizado ? "#168447" : "#986400"
+                        background: finalizado
+                          ? "#e5f5eb"
+                          : "#fff3d9",
+                        color: finalizado
+                          ? "#168447"
+                          : "#986400"
                       }}
                     >
-                      {finalizado ? "FINALIZADO" : "PENDIENTE / EN JUEGO"}
+                      {finalizado
+                        ? "FINALIZADO"
+                        : "PENDIENTE / EN JUEGO"}
                     </span>
                   </div>
 
                   <div style={estilos.partido}>
                     <div style={estilos.equipo}>
                       <Escudo equipo={local} />
+
                       <strong style={estilos.nombreEquipo}>
                         {local?.name || "Equipo local"}
                       </strong>
                     </div>
 
-<div style={estilos.marcador}>
-  {finalizado ? (
-    <>
-      <span>{partido.result?.pts1 ?? 0}</span>
-      <small>VS</small>
-      <span>{partido.result?.pts2 ?? 0}</span>
-    </>
-  ) : (
-    <small style={{ fontSize: "20px" }}>VS</small>
-  )}
-</div>
+                    <div style={estilos.marcador}>
+                      {finalizado ? (
+                        <>
+                          <span>
+                            {partido.result?.pts1 ?? 0}
+                          </span>
+
+                          <small>VS</small>
+
+                          <span>
+                            {partido.result?.pts2 ?? 0}
+                          </span>
+                        </>
+                      ) : (
+                        <small style={{ fontSize: "20px" }}>
+                          VS
+                        </small>
+                      )}
+                    </div>
 
                     <div style={estilos.equipo}>
                       <Escudo equipo={visitante} />
+
                       <strong style={estilos.nombreEquipo}>
                         {visitante?.name || "Equipo visitante"}
                       </strong>
@@ -203,19 +348,26 @@ function JornadasResultados() {
               );
             })}
 
-            {!partidos.length && !error && (
-              <p style={estilos.mensaje}>
-                No hay partidos registrados para esta jornada.
-              </p>
-            )}
+            {!partidos.length && !error && !cargandoJornadas &&
+              !cargandoPartidos && jornadas.length > 0 && (
+                <p style={estilos.mensaje}>
+                  No hay partidos registrados para esta jornada.
+                </p>
+              )}
           </>
         )}
       </section>
 
       <footer style={estilos.piePagina}>
-        <strong>Formando talentos, construyendo futuro.</strong>
-        <span>LIGAS MUNICIPALES DE NAVOLATO · 2026-2027</span>
+        <strong>
+          Formando talentos, construyendo futuro.
+        </strong>
+
+        <span>
+          LIGAS MUNICIPALES DE NAVOLATO · 2026-2027
+        </span>
       </footer>
+
     </main>
   );
 }
@@ -246,6 +398,11 @@ const estilos = {
     color: "#c9232b",
     fontSize: "clamp(27px, 5vw, 40px)",
     margin: "10px 0"
+  },
+  subtituloTitulo: {
+    fontSize: "20px",
+    margin: "8px 0",
+    color: "#333"
   },
   subtitulo: {
     color: "#666",

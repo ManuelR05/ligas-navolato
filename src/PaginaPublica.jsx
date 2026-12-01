@@ -1,10 +1,15 @@
 
+import { useState } from "react";
 import "./PaginaPublica.css";
 import logo from "./assets/logo-ligas-navolato.png";
 import portada from "./assets/portada-ligas-navolato.png";
 import { Link } from "react-router-dom";
 
 function PaginaPublica() {
+  const [menuAbierto, setMenuAbierto] = useState(false);
+
+  const cerrarMenu = () => setMenuAbierto(false);
+
   return (
     <div className="pagina-publica">
       <header className="public-header">
@@ -20,15 +25,28 @@ function PaginaPublica() {
           </div>
         </div>
 
-        <nav className="public-nav">
-          <Link to="/">Inicio</Link>
-          <Link to="/categorias">Categorías</Link>
-          <Link to="/noticias">Noticias y convocatorias</Link>
-          <Link to="/reglamento">Reglamento de la Liga</Link>
+        <button
+          type="button"
+          className="public-menu-toggle"
+          aria-label="Abrir o cerrar menú"
+          aria-expanded={menuAbierto}
+          onClick={() => setMenuAbierto(!menuAbierto)}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav className={`public-nav ${menuAbierto ? "menu-abierto" : ""}`}>
+          <Link to="/" onClick={cerrarMenu}>Inicio</Link>
+          <Link to="/categorias" onClick={cerrarMenu}>Categorías</Link>
+          <Link to="/noticias" onClick={cerrarMenu}>Noticias y convocatorias</Link>
+          <Link to="/reglamento" onClick={cerrarMenu}>Reglamento de la Liga</Link>
           <a
             href="https://copafacil.com/-9ctel"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={cerrarMenu}
           >
             Copa Fácil
           </a>
@@ -44,10 +62,6 @@ function PaginaPublica() {
           />
 
           <div className="hero-contenido">
-            <span>TEMPORADA 2026-2027</span>
-            <h1>LIGAS MUNICIPALES DE NAVOLATO</h1>
-            <p>Formando talentos, construyendo futuro.</p>
-
             <Link to="/categorias" className="hero-button">
               CONOCE NUESTRAS CATEGORÍAS
             </Link>

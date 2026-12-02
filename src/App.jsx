@@ -22,9 +22,11 @@ import RecuperarPassword from "./pages/RecuperarPassword";
 import DetallePublicacion from "./pages/DetallePublicacion";
 import AdminComentarios from "./pages/AdminComentarios";
 import TablaPosiciones from "./pages/TablaPosiciones";
+import TablaGoleadores from "./pages/TablaGoleadores";
 import JornadasResultados from "./pages/JornadasResultados";
 import EquiposCategoria from "./pages/EquiposCategoria";
 import PerfilEquipo from "./pages/PerfilEquipo";
+
 
 function PanelAdmin() {
   const [seccion, setSeccion] = useState("Inicio");
@@ -325,6 +327,10 @@ function App() {
 <Route
   path="/categorias/:nombreCategoria/tabla"
   element={<TablaPosiciones />}
+/>
+<Route
+  path="/categorias/:nombreCategoria/goleadores"
+  element={<TablaGoleadores />}
 />
 <Route
   path="/categorias/:nombreCategoria/equipos"

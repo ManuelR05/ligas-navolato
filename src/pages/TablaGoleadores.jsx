@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 
 function TablaGoleadores() {
   const { nombreCategoria } = useParams();
@@ -62,13 +62,26 @@ function TablaGoleadores() {
     };
   }, [nombreCategoria]);
 
-
-
   return (
     <main className="public-section tabla-institucional">
 
+      {/* BOTÓN PARA VOLVER A CATEGORÍAS */}
+      <Link
+        to="/categorias"
+        className="boton-volver"
+        style={{
+          display: "inline-block",
+          marginBottom: "20px",
+          textDecoration: "none"
+        }}
+      >
+        ← Volver a categorías
+      </Link>
+
+      {/* PORTADA INSTITUCIONAL */}
       <section className="tabla-portada">
         <div className="tabla-portada-contenido">
+
           <span className="tabla-temporada">
             LIGAS MUNICIPALES DE NAVOLATO
           </span>
@@ -86,6 +99,7 @@ function TablaGoleadores() {
           <span className="tabla-fase">
             {nombreCategoria?.toUpperCase()}
           </span>
+
         </div>
 
         <div className="tabla-portada-icono">
@@ -93,22 +107,28 @@ function TablaGoleadores() {
         </div>
       </section>
 
+      {/* ESTADOS DE LA CONSULTA */}
       {cargando ? (
         <div className="tabla-estado">
           <div className="tabla-spinner" />
           <h3>Consultando goleadores</h3>
           <p>Obteniendo estadísticas de Copa Fácil...</p>
         </div>
+
       ) : error ? (
         <div className="tabla-estado tabla-error">
           <h3>No fue posible cargar los goleadores</h3>
           <p>{error}</p>
         </div>
+
       ) : goleadores.length === 0 ? (
         <div className="tabla-estado">
           <h3>Sin goleadores registrados</h3>
-          <p>Todavía no hay goles registrados en esta categoría.</p>
+          <p>
+            Todavía no hay goles registrados en esta categoría.
+          </p>
         </div>
+
       ) : (
         <>
           <div className="tabla-seccion-titulo">
@@ -129,6 +149,7 @@ function TablaGoleadores() {
 
           <div className="tabla-desktop">
             <div className="tabla-scroll">
+
               <table className="tabla-deportiva">
                 <thead>
                   <tr>
@@ -142,8 +163,11 @@ function TablaGoleadores() {
                 <tbody>
                   {goleadores.map((jugador, index) => (
                     <tr key={jugador.playerId || index}>
+
                       <td className="tabla-posicion">
-                        <strong>{jugador.position || index + 1}</strong>
+                        <strong>
+                          {jugador.position || index + 1}
+                        </strong>
                       </td>
 
                       <td className="tabla-nombre-equipo">
@@ -159,15 +183,18 @@ function TablaGoleadores() {
                           {jugador.data?.[0] ?? "0"}
                         </strong>
                       </td>
+
                     </tr>
                   ))}
                 </tbody>
               </table>
+
             </div>
           </div>
         </>
       )}
 
+      {/* PIE INSTITUCIONAL */}
       <footer className="tabla-pie">
         <strong>LIGAS NAVOLATO</strong>
         <span>Formando talentos, construyendo futuro.</span>
@@ -176,7 +203,6 @@ function TablaGoleadores() {
 
     </main>
   );
-
 }
 
 export default TablaGoleadores;

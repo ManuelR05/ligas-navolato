@@ -26,6 +26,7 @@ import TablaGoleadores from "./pages/TablaGoleadores";
 import JornadasResultados from "./pages/JornadasResultados";
 import EquiposCategoria from "./pages/EquiposCategoria";
 import PerfilEquipo from "./pages/PerfilEquipo";
+import EstadisticasJugadores from "./pages/EstadisticasJugadores";
 
 
 function PanelAdmin() {
@@ -331,6 +332,10 @@ function App() {
 <Route
   path="/categorias/:nombreCategoria/goleadores"
   element={<TablaGoleadores />}
+/>
+<Route
+  path="/categorias/:nombreCategoria/estadisticas"
+  element={<EstadisticasJugadores />}
 />
 <Route
   path="/categorias/:nombreCategoria/equipos"

@@ -72,6 +72,7 @@ function DetalleCategoria() {
           const esTabla = seccion.nombre === "Tabla de posiciones";
           const esEquipos = seccion.nombre === "Equipos participantes";
           const esGoleadores = seccion.nombre === "Tabla de goleadores";
+          const esEstadisticas = seccion.nombre === "Estadísticas de jugadores";
           const esResultados =
             seccion.nombre === "Resultados" ||
             seccion.nombre === "Calendario de partidos";
@@ -87,25 +88,29 @@ function DetalleCategoria() {
     ? "Consultar clasificación →"
     : esEquipos
     ? "Consultar equipos →"
-    : esGoleadores
-    ? "Consultar goleadores →"
-    : esResultados
+   : esGoleadores
+? "Consultar goleadores →"
+: esEstadisticas
+? "Consultar jugadores →"
+: esResultados
     ? "Consultar jornadas y resultados →"
     : "Información próximamente"}
 </div>
             </>
           );
 
-          if (esTabla || esResultados || esEquipos || esGoleadores) {
+          if (esTabla || esResultados || esEquipos || esGoleadores || esEstadisticas) {
             return (
               <Link
-               to={
+              to={
   esTabla
     ? `/categorias/${nombreCategoria}/tabla`
     : esEquipos
     ? `/categorias/${nombreCategoria}/equipos`
     : esGoleadores
     ? `/categorias/${nombreCategoria}/goleadores`
+    : esEstadisticas
+    ? `/categorias/${nombreCategoria}/estadisticas`
     : `/categorias/${nombreCategoria}/resultados`
 }
                 className="detalle-tarjeta"

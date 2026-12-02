@@ -27,6 +27,7 @@ import JornadasResultados from "./pages/JornadasResultados";
 import EquiposCategoria from "./pages/EquiposCategoria";
 import PerfilEquipo from "./pages/PerfilEquipo";
 import EstadisticasJugadores from "./pages/EstadisticasJugadores";
+import MejorPortero from "./pages/MejorPortero";
 
 
 function PanelAdmin() {
@@ -336,6 +337,10 @@ function App() {
 <Route
   path="/categorias/:nombreCategoria/estadisticas"
   element={<EstadisticasJugadores />}
+/>
+<Route
+  path="/categorias/:nombreCategoria/mejor-portero"
+  element={<MejorPortero />}
 />
 <Route
   path="/categorias/:nombreCategoria/equipos"

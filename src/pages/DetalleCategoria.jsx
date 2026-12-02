@@ -24,9 +24,9 @@ const secciones = [
   { icono: "📅", nombre: "Calendario de partidos", descripcion: "Próximos encuentros de la categoría." },
   { icono: "⚽", nombre: "Resultados", descripcion: "Marcadores de los partidos disputados." },
   { icono: "🥇", nombre: "Tabla de goleadores", descripcion: "Los máximos anotadores de la categoría." },
-  { icono: "👥", nombre: "Estadísticas de jugadores", descripcion: "Información y rendimiento de los jugadores." }
+  { icono: "👥", nombre: "Estadísticas de jugadores", descripcion: "Información y rendimiento de los jugadores." },
+  { icono: "🧤", nombre: "Mejor portero", descripcion: "Ranking oficial de los mejores porteros." }
 ];
-
 function DetalleCategoria() {
   const { nombreCategoria } = useParams();
   const categoria = categorias[nombreCategoria];
@@ -73,6 +73,7 @@ function DetalleCategoria() {
           const esEquipos = seccion.nombre === "Equipos participantes";
           const esGoleadores = seccion.nombre === "Tabla de goleadores";
           const esEstadisticas = seccion.nombre === "Estadísticas de jugadores";
+          const esPortero = seccion.nombre === "Mejor portero";
           const esResultados =
             seccion.nombre === "Resultados" ||
             seccion.nombre === "Calendario de partidos";
@@ -92,6 +93,8 @@ function DetalleCategoria() {
 ? "Consultar goleadores →"
 : esEstadisticas
 ? "Consultar jugadores →"
+: esPortero
+? "Consultar mejor portero →"
 : esResultados
     ? "Consultar jornadas y resultados →"
     : "Información próximamente"}
@@ -99,7 +102,7 @@ function DetalleCategoria() {
             </>
           );
 
-          if (esTabla || esResultados || esEquipos || esGoleadores || esEstadisticas) {
+          if (esTabla || esResultados || esEquipos || esGoleadores || esEstadisticas || esPortero) {
             return (
               <Link
               to={
@@ -111,6 +114,8 @@ function DetalleCategoria() {
     ? `/categorias/${nombreCategoria}/goleadores`
     : esEstadisticas
     ? `/categorias/${nombreCategoria}/estadisticas`
+    : esPortero
+? `/categorias/${nombreCategoria}/mejor-portero`
     : `/categorias/${nombreCategoria}/resultados`
 }
                 className="detalle-tarjeta"

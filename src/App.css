@@ -1706,4 +1706,163 @@ footer span {
   }
 }
 
+/* =========================================
+   AJUSTES MOVILES - GOLEADORES Y PORTEROS
+========================================= */
+
+@media (max-width: 700px) {
+  .tabla-institucional .tabla-desktop {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .tabla-institucional .tabla-scroll {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+.tabla-institucional .tabla-deportiva {
+  min-width: 720px;
+  width: 720px;
+  table-layout: fixed;
+}
+
+/* Ancho de cada columna */
+.tabla-institucional .tabla-deportiva th:nth-child(1),
+.tabla-institucional .tabla-deportiva td:nth-child(1) {
+  width: 65px;
+}
+
+.tabla-institucional .tabla-deportiva th:nth-child(2),
+.tabla-institucional .tabla-deportiva td:nth-child(2) {
+  width: 240px;
+}
+
+.tabla-institucional .tabla-deportiva th:nth-child(3),
+.tabla-institucional .tabla-deportiva td:nth-child(3) {
+  width: 315px;
+  white-space: nowrap;
+}
+
+.tabla-institucional .tabla-deportiva th:nth-child(4),
+.tabla-institucional .tabla-deportiva td:nth-child(4) {
+  width: 100px;
+  text-align: center;
+}
+
+  .tabla-institucional .tabla-deportiva th,
+  .tabla-institucional .tabla-deportiva td {
+    white-space: nowrap;
+    padding: 12px 10px;
+  }
+}
+
+/* =========================================
+   ESTADÍSTICAS DE JUGADORES - MÓVILES
+========================================= */
+
+@media (max-width: 650px) {
+  .estadisticas-tabla-contenedor {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 9px;
+  }
+
+  .estadisticas-tabla {
+    min-width: 850px;
+    width: 850px;
+  }
+
+  .estadisticas-tabla th,
+  .estadisticas-tabla td {
+    padding: 13px 12px;
+    white-space: nowrap;
+  }
+
+  .estadisticas-jugador-boton {
+    min-height: 35px;
+    font-size: 13px;
+  }
+
+  .estadisticas-listado h2 {
+    line-height: 1.4;
+  }
+}
+
+/* =========================================
+   FICHA DEPORTIVA - AJUSTE PARA CELULARES
+========================================= */
+
+@media (max-width: 500px) {
+  .ficha-jugador-overlay {
+    padding: 8px;
+    align-items: flex-start;
+  }
+
+  .ficha-jugador-modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: 94vh;
+    overflow-y: auto;
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .ficha-jugador-encabezado {
+    padding: 24px 12px;
+  }
+
+  .ficha-jugador-encabezado h2 {
+    font-size: 19px;
+    overflow-wrap: anywhere;
+  }
+
+  .ficha-jugador-foto {
+    width: 95px;
+    height: 95px;
+    margin: 16px auto;
+  }
+
+  .ficha-jugador-datos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .ficha-jugador-datos > div {
+    padding: 11px 8px;
+    min-width: 0;
+  }
+
+  .ficha-jugador-datos strong {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .ficha-jugador-estadisticas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .ficha-jugador-estadisticas > div {
+    padding: 12px 5px;
+  }
+
+  .ficha-jugador-acciones button {
+    width: 100%;
+    min-height: 45px;
+    font-size: 12px;
+  }
+
+  .ficha-jugador-cerrar {
+    z-index: 2;
+  }
+}
+
 

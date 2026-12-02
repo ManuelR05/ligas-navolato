@@ -142,6 +142,49 @@ export default async function handler(req, res) {
     }
 
     // ==========================================
+    // 3. CONSULTAR TIPOS DE RANKINGS
+    // ==========================================
+
+    if (tipo === "rankings") {
+      const consulta = await consultarCopaFacil("/rankings");
+
+      return res.status(200).json({
+        upstreamStatus: consulta.status,
+        test: "Tipos de rankings disponibles",
+        categoria,
+        tournamentId,
+        data: consulta.data
+      });
+    }
+
+    // ==========================================
+    // 4. CONSULTAR JUGADORES DE UN RANKING
+    // ==========================================
+
+    if (tipo === "ranking") {
+      const rankingId = req.query.ranking;
+
+      if (!rankingId) {
+        return res.status(400).json({
+          error: "Falta indicar el ID del ranking"
+        });
+      }
+
+      const consulta = await consultarCopaFacil(
+        `/rankings/${encodeURIComponent(rankingId)}`
+      );
+
+      return res.status(200).json({
+        upstreamStatus: consulta.status,
+        test: "Jugadores del ranking",
+        categoria,
+        tournamentId,
+        rankingId,
+        data: consulta.data
+      });
+    }
+
+    // ==========================================
     // 3. CONSULTAR ETAPAS DEL TORNEO
     // ==========================================
 

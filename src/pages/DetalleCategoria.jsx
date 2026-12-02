@@ -71,6 +71,7 @@ function DetalleCategoria() {
         {secciones.map((seccion) => {
           const esTabla = seccion.nombre === "Tabla de posiciones";
           const esEquipos = seccion.nombre === "Equipos participantes";
+          const esGoleadores = seccion.nombre === "Tabla de goleadores";
           const esResultados =
             seccion.nombre === "Resultados" ||
             seccion.nombre === "Calendario de partidos";
@@ -82,27 +83,31 @@ function DetalleCategoria() {
               <p>{seccion.descripcion}</p>
 
               <div className="detalle-proximamente">
-                {esTabla
-                  ? "Consultar clasificación →"
-                  : esEquipos
-                  ? "Consultar equipos →"
-                  : esResultados
-                  ? "Consultar jornadas y resultados →"
-                  : "Información próximamente"}
-              </div>
+  {esTabla
+    ? "Consultar clasificación →"
+    : esEquipos
+    ? "Consultar equipos →"
+    : esGoleadores
+    ? "Consultar goleadores →"
+    : esResultados
+    ? "Consultar jornadas y resultados →"
+    : "Información próximamente"}
+</div>
             </>
           );
 
-          if (esTabla || esResultados || esEquipos) {
+          if (esTabla || esResultados || esEquipos || esGoleadores) {
             return (
               <Link
-                to={
-                  esTabla
-                    ? `/categorias/${nombreCategoria}/tabla`
-                    : esEquipos
-                    ? `/categorias/${nombreCategoria}/equipos`
-                    : `/categorias/${nombreCategoria}/resultados`
-                }
+               to={
+  esTabla
+    ? `/categorias/${nombreCategoria}/tabla`
+    : esEquipos
+    ? `/categorias/${nombreCategoria}/equipos`
+    : esGoleadores
+    ? `/categorias/${nombreCategoria}/goleadores`
+    : `/categorias/${nombreCategoria}/resultados`
+}
                 className="detalle-tarjeta"
                 key={seccion.nombre}
                 style={{ textDecoration: "none", color: "inherit" }}

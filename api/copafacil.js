@@ -161,6 +161,7 @@ export default async function handler(req, res) {
     // 4. CONSULTAR JUGADORES DE UN RANKING
     // ==========================================
 
+    
     if (tipo === "ranking") {
       const rankingId = req.query.ranking;
 
@@ -174,15 +175,35 @@ export default async function handler(req, res) {
         `/rankings/${encodeURIComponent(rankingId)}`
       );
 
+      let datosRanking = consulta.data;
+
+      // Corregir la coma faltante en la respuesta de Copa Fácil.
+      if (typeof datosRanking === "string") {
+        datosRanking = datosRanking.replace(
+          /("title"\s*:\s*"[^"]*")\s*(?="header"\s*:)/,
+          "$1,"
+        );
+
+        try {
+          datosRanking = JSON.parse(datosRanking);
+        } catch (error) {
+          return res.status(502).json({
+            error: "Copa Fácil devolvió un ranking con formato incorrecto.",
+            detalle: error.message
+          });
+        }
+      }
+
       return res.status(200).json({
         upstreamStatus: consulta.status,
         test: "Jugadores del ranking",
         categoria,
         tournamentId,
         rankingId,
-        data: consulta.data
+        data: datosRanking
       });
     }
+
 
     // ==========================================
     // 3. CONSULTAR ETAPAS DEL TORNEO

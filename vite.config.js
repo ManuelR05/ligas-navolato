@@ -10,6 +10,23 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
 
+      devOptions: {
+        enabled: true,
+        type: 'module',
+      },
+
+      strategies: 'injectManifest',
+      srcDir: 'src',
+      filename: 'sw.js',
+
+      injectManifest: {
+        globPatterns: [
+          '**/*.{js,css,html,ico,png,svg,webp,woff2}',
+        ],
+
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+      },
+
       includeAssets: [
         'favicon.png',
         'favicon.svg',
@@ -52,12 +69,6 @@ export default defineConfig({
   ],
 
   server: {
-    proxy: {
-      '/api': {
-        target: 'https://ligas-navolato.vercel.app',
-        changeOrigin: true,
-        secure: true,
-      },
-    },
+    host: '0.0.0.0',
   },
 })

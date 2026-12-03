@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { solicitarPermisoNotificaciones } from "./lib/notifications";
 import "./PaginaPublica.css";
 import logo from "./assets/logo-ligas-navolato.png";
 import portada from "./assets/portada-ligas-navolato.png";
@@ -11,6 +12,13 @@ function PaginaPublica() {
   const [menuAbierto, setMenuAbierto] = useState(false);
 
   const cerrarMenu = () => setMenuAbierto(false);
+  const [mensajeNotificaciones, setMensajeNotificaciones] = useState("");
+
+const activarNotificaciones = async () => {
+  const resultado = await solicitarPermisoNotificaciones();
+
+  setMensajeNotificaciones(resultado.message);
+};
 
   return (
     <div className="pagina-publica">
@@ -93,6 +101,22 @@ function PaginaPublica() {
             El espacio oficial del fútbol infantil y juvenil
             del municipio de Navolato, Sinaloa.
           </p>
+<div className="notificaciones-contenedor">
+  <button
+    type="button"
+    className="btn-notificaciones"
+    onClick={activarNotificaciones}
+  >
+    <span className="notificaciones-icono">🔔</span>
+    ACTIVAR NOTIFICACIONES
+  </button>
+
+  {mensajeNotificaciones && (
+    <p className="mensaje-notificaciones" role="status">
+      {mensajeNotificaciones}
+    </p>
+  )}
+</div>
         </section>
       </main>
 

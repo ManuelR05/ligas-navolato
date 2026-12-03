@@ -26,3 +26,13 @@ dist-ssr
 
 .vercel
 .env*
+# Credenciales privadas de Firebase
+*service-account*.json
+*firebase-adminsdk*.json
+.env.vercel
+.env*
+# Archivos temporales y respaldos
+dev-dist/
+vite.config.antes-pwa.js
+vite.config.backup.js
+vite.config.respaldo.js

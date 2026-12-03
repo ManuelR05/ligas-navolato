@@ -28,27 +28,29 @@ import EquiposCategoria from "./pages/EquiposCategoria";
 import PerfilEquipo from "./pages/PerfilEquipo";
 import EstadisticasJugadores from "./pages/EstadisticasJugadores";
 import MejorPortero from "./pages/MejorPortero";
-
+import AdminNotificaciones from "./pages/AdminNotificaciones";
+import PushForegroundListener from "./PushForegroundListener";
 
 function PanelAdmin() {
   const [seccion, setSeccion] = useState("Inicio");
   const navigate = useNavigate();
+
   async function cerrarSesion() {
-  const confirmar = window.confirm(
-    "¿Estás seguro de que deseas cerrar sesión?"
-  );
+    const confirmar = window.confirm(
+      "¿Estás seguro de que deseas cerrar sesión?"
+    );
 
-  if (!confirmar) return;
+    if (!confirmar) return;
 
-  const { error } = await supabase.auth.signOut();
+    const { error } = await supabase.auth.signOut();
 
-  if (error) {
-    alert("No se pudo cerrar la sesión: " + error.message);
-    return;
+    if (error) {
+      alert("No se pudo cerrar la sesión: " + error.message);
+      return;
+    }
+
+    navigate("/login", { replace: true });
   }
-
-  navigate("/login", { replace: true });
-}
 
   const menu = [
     { nombre: "Inicio", icono: "🏠" },
@@ -61,8 +63,9 @@ function PanelAdmin() {
     { nombre: "Goleadores", icono: "🥇" },
     { nombre: "Credenciales", icono: "🪪" },
     { nombre: "Noticias", icono: "📰" },
-{ nombre: "Convocatorias", icono: "📢" },
-{ nombre: "Comentarios", icono: "💬" },
+    { nombre: "Convocatorias", icono: "📢" },
+    { nombre: "Comentarios", icono: "💬" },
+    { nombre: "Centro de Notificaciones", icono: "🔔" },
   ];
 
   return (
@@ -110,37 +113,37 @@ function PanelAdmin() {
             <p>Municipio de Navolato, Sinaloa</p>
           </div>
 
-      <div
-  className="admin"
-  style={{
-    display: "flex",
-    alignItems: "center",
-    gap: "15px",
-    flexWrap: "wrap",
-  }}
->
-  <span>👤</span>
+          <div
+            className="admin"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "15px",
+              flexWrap: "wrap",
+            }}
+          >
+            <span>👤</span>
 
-  <div>
-    <strong>Administrador</strong>
-    <small>Panel de control</small>
-  </div>
+            <div>
+              <strong>Administrador</strong>
+              <small>Panel de control</small>
+            </div>
 
-  <button
-    onClick={cerrarSesion}
-    style={{
-      background: "#c9232b",
-      color: "white",
-      border: "none",
-      padding: "10px 15px",
-      borderRadius: "7px",
-      cursor: "pointer",
-      fontWeight: "bold",
-    }}
-  >
-    ↪ Cerrar sesión
-  </button>
-</div>
+            <button
+              onClick={cerrarSesion}
+              style={{
+                background: "#c9232b",
+                color: "white",
+                border: "none",
+                padding: "10px 15px",
+                borderRadius: "7px",
+                cursor: "pointer",
+                fontWeight: "bold",
+              }}
+            >
+              ↪ Cerrar sesión
+            </button>
+          </div>
         </header>
 
         <section className="content">
@@ -221,15 +224,19 @@ function PanelAdmin() {
             <div className="panel section-panel">
               <AdminPublicaciones tipo="noticia" />
             </div>
-         ) : seccion === "Convocatorias" ? (
-  <div className="panel section-panel">
-    <AdminPublicaciones tipo="convocatoria" />
-  </div>
-) : seccion === "Comentarios" ? (
-  <div className="panel section-panel">
-    <AdminComentarios />
-  </div>
-) : (
+          ) : seccion === "Convocatorias" ? (
+            <div className="panel section-panel">
+              <AdminPublicaciones tipo="convocatoria" />
+            </div>
+          ) : seccion === "Comentarios" ? (
+            <div className="panel section-panel">
+              <AdminComentarios />
+            </div>
+          ) : seccion === "Centro de Notificaciones" ? (
+            <div className="panel section-panel">
+              <AdminNotificaciones />
+            </div>
+          ) : (
             <div className="panel section-panel">
               <h2>{seccion}</h2>
               <p>
@@ -254,6 +261,7 @@ function PanelAdmin() {
     </div>
   );
 }
+
 function AdminProtegido() {
   const [sesion, setSesion] = useState(null);
   const [cargando, setCargando] = useState(true);
@@ -292,6 +300,8 @@ function AdminProtegido() {
 function App() {
   return (
     <BrowserRouter>
+      <PushForegroundListener />
+
       <Routes>
         <Route
           path="/"
@@ -322,41 +332,53 @@ function App() {
         <Route path="/noticias" element={<Noticias />} />
         <Route path="/noticias/:id" element={<DetallePublicacion />} />
         <Route path="/reglamento" element={<Reglamento />} />
+
         <Route
-  path="/categorias/:nombreCategoria"
-  element={<DetalleCategoria />}
-/>
-<Route
-  path="/categorias/:nombreCategoria/tabla"
-  element={<TablaPosiciones />}
-/>
-<Route
-  path="/categorias/:nombreCategoria/goleadores"
-  element={<TablaGoleadores />}
-/>
-<Route
-  path="/categorias/:nombreCategoria/estadisticas"
-  element={<EstadisticasJugadores />}
-/>
-<Route
-  path="/categorias/:nombreCategoria/mejor-portero"
-  element={<MejorPortero />}
-/>
-<Route
-  path="/categorias/:nombreCategoria/equipos"
-  element={<EquiposCategoria />}
-/>
-<Route
-  path="/categorias/:nombreCategoria/equipos/:idEquipo"
-  element={<PerfilEquipo />}
-/>
-<Route
-  path="/categorias/:nombreCategoria/resultados"
-  element={<JornadasResultados />}
-/>
+          path="/categorias/:nombreCategoria"
+          element={<DetalleCategoria />}
+        />
+
+        <Route
+          path="/categorias/:nombreCategoria/tabla"
+          element={<TablaPosiciones />}
+        />
+
+        <Route
+          path="/categorias/:nombreCategoria/goleadores"
+          element={<TablaGoleadores />}
+        />
+
+        <Route
+          path="/categorias/:nombreCategoria/estadisticas"
+          element={<EstadisticasJugadores />}
+        />
+
+        <Route
+          path="/categorias/:nombreCategoria/mejor-portero"
+          element={<MejorPortero />}
+        />
+
+        <Route
+          path="/categorias/:nombreCategoria/equipos"
+          element={<EquiposCategoria />}
+        />
+
+        <Route
+          path="/categorias/:nombreCategoria/equipos/:idEquipo"
+          element={<PerfilEquipo />}
+        />
+
+        <Route
+          path="/categorias/:nombreCategoria/resultados"
+          element={<JornadasResultados />}
+        />
+
         <Route path="/login" element={<Login />} />
-<Route path="/admin" element={<AdminProtegido />} />
-<Route path="/recuperar-password" element={<RecuperarPassword />} />
+        <Route path="/admin" element={<AdminProtegido />} />
+        <Route
+          path="/recuperar-password"
+          element={<RecuperarPassword />}
+        />
 
         <Route
           path="*"

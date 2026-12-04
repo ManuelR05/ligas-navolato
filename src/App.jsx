@@ -6,7 +6,8 @@ import {
   Route,
   Link,
   useNavigate,
-  Navigate
+  Navigate,
+  useLocation
 } from "react-router-dom";
 
 import "./App.css";
@@ -296,10 +297,19 @@ function AdminProtegido() {
     ? <PanelAdmin />
     : <Navigate to="/login" replace />;
 }
+function ScrollToTop() {
+  const { pathname } = useLocation();
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
 function App() {
   return (
     <BrowserRouter>
+    <ScrollToTop />
       <PushForegroundListener />
 
       <Routes>

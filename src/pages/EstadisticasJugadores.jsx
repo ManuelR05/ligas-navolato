@@ -163,146 +163,192 @@ function EstadisticasJugadores() {
 
         <title>Ficha deportiva - ${escapar(jugador.name)}</title>
 
-        <style>
-          * {
-            box-sizing: border-box;
-          }
+       
+<style>
+  * {
+    box-sizing: border-box;
+  }
 
-          body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 20px;
-            background: #ffffff;
-            color: #222222;
-          }
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
 
-          .ficha {
-            max-width: 650px;
-            margin: auto;
-            border: 2px solid #b5121b;
-            border-radius: 14px;
-            padding: 22px;
-          }
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #222222;
+  }
 
-          header {
-            text-align: center;
-            border-bottom: 2px solid #b5121b;
-            padding-bottom: 15px;
-          }
+  .ficha {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    border: 2px solid #b5121b;
+    border-radius: 12px;
+    padding: 14px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
 
-          header span {
-            color: #b5121b;
-            font-size: 12px;
-            font-weight: bold;
-          }
+  header {
+    text-align: center;
+    border-bottom: 2px solid #b5121b;
+    padding-bottom: 9px;
+  }
 
-          h1 {
-            font-size: 23px;
-            margin-bottom: 5px;
-          }
+  header span {
+    color: #b5121b;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+  }
 
-          h2 {
-            font-size: 17px;
-            margin: 5px;
-          }
+  h1 {
+    font-size: 21px;
+    margin: 8px 0 4px;
+  }
 
-          .foto {
-            display: block;
-            width: 125px;
-            height: 145px;
-            object-fit: cover;
-            margin: 20px auto;
-            border-radius: 10px;
-          }
+  h2 {
+    font-size: 15px;
+    margin: 4px;
+  }
 
-          .sin-foto {
-            text-align: center;
-            font-size: 55px;
-            margin: 25px;
-          }
+  .foto {
+    display: block;
+    width: 90px;
+    height: 100px;
+    object-fit: cover;
+    margin: 12px auto;
+    border-radius: 9px;
+  }
 
-          .datos,
-          .estadisticas {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin: 20px 0;
-          }
+  .sin-foto {
+    text-align: center;
+    font-size: 42px;
+    margin: 12px;
+  }
 
-          .dato,
-          .estadistica {
-            background: #f3f3f3;
-            padding: 13px;
-            border-radius: 8px;
-            text-align: center;
-          }
+  .datos,
+  .estadisticas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+  }
 
-          .dato span,
-          .estadistica span {
-            display: block;
-            font-size: 11px;
-            color: #666666;
-            margin-bottom: 7px;
-          }
+  .dato,
+  .estadistica {
+    background: #f0f4f0;
+    padding: 10px;
+    border-radius: 7px;
+    text-align: center;
+    break-inside: avoid;
+  }
 
-          .estadistica strong {
-            font-size: 23px;
-            color: #b5121b;
-          }
+  .dato span,
+  .estadistica span {
+    display: block;
+    font-size: 10px;
+    color: #555555;
+    margin-bottom: 5px;
+  }
 
-          h3 {
-            text-align: center;
-          }
+  .dato strong {
+    font-size: 13px;
+  }
 
-          footer {
-            text-align: center;
-            font-size: 12px;
-            margin-top: 25px;
-            border-top: 1px solid #dddddd;
-            padding-top: 15px;
-          }
+  .estadistica strong {
+    font-size: 21px;
+    color: #b5121b;
+  }
 
-          .acciones {
-            text-align: center;
-            margin: 20px auto;
-          }
+  h3 {
+    text-align: center;
+    font-size: 14px;
+    margin: 14px 0 8px;
+  }
 
-          .acciones button {
-            background: #b5121b;
-            color: white;
-            border: none;
-            border-radius: 9px;
-            padding: 15px 22px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-          }
+  footer {
+    text-align: center;
+    font-size: 10px;
+    margin-top: 13px;
+    border-top: 1px solid #dddddd;
+    padding-top: 10px;
+  }
 
-          .instrucciones {
-            text-align: center;
-            font-size: 13px;
-            color: #555555;
-          }
+  .acciones {
+    text-align: center;
+    margin: 20px auto;
+  }
 
-          @media print {
-            body {
-              padding: 0;
-            }
+  .acciones button {
+    background: #b5121b;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 14px 22px;
+    font-size: 16px;
+    font-weight: bold;
+  }
 
-            .acciones {
-              display: none;
-            }
+  .instrucciones {
+    font-size: 12px;
+    text-align: center;
+  }
 
-            .ficha {
-              border: 2px solid #b5121b;
-            }
+  @media print {
+    body {
+      padding: 0;
+    }
 
-            * {
-              -webkit-print-color-adjust: exact;
-              print-color-adjust: exact;
-            }
-          }
-        </style>
+    .ficha {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 10px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .acciones {
+      display: none !important;
+    }
+
+    .foto {
+      width: 85px;
+      height: 95px;
+      margin: 9px auto;
+    }
+
+    .datos,
+    .estadisticas {
+      gap: 6px;
+      margin: 9px 0;
+    }
+
+    .dato,
+    .estadistica {
+      padding: 8px;
+    }
+
+    h3 {
+      margin: 10px 0 6px;
+    }
+
+    footer {
+      margin-top: 10px;
+      padding-top: 8px;
+    }
+
+    * {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
       </head>
 
       <body>

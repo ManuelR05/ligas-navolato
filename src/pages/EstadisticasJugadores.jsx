@@ -231,13 +231,19 @@ function EstadisticasJugadores() {
     margin: 12px;
   }
 
-  .datos,
-  .estadisticas {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    margin: 12px 0;
-  }
+  .datos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin: 9px 0;
+}
+
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 8px 0;
+}
 
   .dato,
   .estadistica {
@@ -323,11 +329,15 @@ function EstadisticasJugadores() {
       margin: 9px auto;
     }
 
-    .datos,
-    .estadisticas {
-      gap: 6px;
-      margin: 9px 0;
-    }
+   .datos {
+  gap: 5px;
+  margin: 7px 0;
+}
+
+.estadisticas {
+  gap: 5px;
+  margin: 7px 0;
+}
 
     .dato,
     .estadistica {

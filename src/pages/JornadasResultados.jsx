@@ -15,6 +15,44 @@ const nombresCategorias = {
   "prueba-tecnica": "PRUEBA TÉCNICA"
 };
 
+// Copa Fácil entrega time_millis en milisegundos.
+function obtenerFechaHora(timeMillis) {
+  const valor = Number(timeMillis);
+
+  if (!Number.isFinite(valor) || valor <= 0) {
+    return { fecha: null, hora: null };
+  }
+
+  const fechaPartido = new Date(valor);
+
+  if (Number.isNaN(fechaPartido.getTime())) {
+    return { fecha: null, hora: null };
+  }
+
+  const opcionesFecha = {
+    weekday: "long",
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+    timeZone: "America/Mazatlan"
+  };
+
+  const opcionesHora = {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "America/Mazatlan"
+  };
+
+  return {
+    fecha: new Intl.DateTimeFormat("es-MX", opcionesFecha)
+      .format(fechaPartido)
+      .replace(/^./, (letra) => letra.toUpperCase()),
+    hora: new Intl.DateTimeFormat("es-MX", opcionesHora)
+      .format(fechaPartido)
+  };
+}
+
 function JornadasResultados() {
   const { nombreCategoria } = useParams();
   const nombre = nombresCategorias[nombreCategoria];
@@ -341,6 +379,30 @@ function JornadasResultados() {
                     </div>
                   </div>
 
+                  {(() => {
+                    const { fecha, hora } = obtenerFechaHora(partido.time_millis);
+                    const sitio = partido.local?.trim();
+
+                    return (
+                      <div style={estilos.programacion}>
+                        <div style={estilos.datoProgramacion}>
+                          <span aria-hidden="true">📅</span>
+                          <span>{fecha || "Fecha por definir"}</span>
+                        </div>
+
+                        <div style={estilos.datoProgramacion}>
+                          <span aria-hidden="true">🕒</span>
+                          <span>{hora ? `${hora} h` : "Hora por definir"}</span>
+                        </div>
+
+                        <div style={estilos.datoProgramacion}>
+                          <span aria-hidden="true">🏟️</span>
+                          <span>{sitio || "Estadio por definir"}</span>
+                        </div>
+                      </div>
+                    );
+                  })()}
+
                   <div style={estilos.pieTarjeta}>
                     LIGAS MUNICIPALES DE NAVOLATO
                   </div>
@@ -507,6 +569,21 @@ const estilos = {
     fontWeight: "bold",
     color: "#222",
     whiteSpace: "nowrap"
+  },
+  programacion: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "9px",
+    padding: "13px 20px 16px",
+    borderTop: "1px solid #f0f0f0",
+    color: "#687080",
+    fontSize: "13px"
+  },
+  datoProgramacion: {
+    display: "flex",
+    alignItems: "center",
+    gap: "9px",
+    lineHeight: 1.4
   },
   pieTarjeta: {
     textAlign: "center",

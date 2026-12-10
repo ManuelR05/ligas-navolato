@@ -1,0 +1,321 @@
+
+.partidos-dia-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px 20px 50px;
+  background: #f5f5f5;
+  color: #222;
+}
+
+/* BOTÓN VOLVER AL INICIO */
+
+.partidos-dia-regresar {
+  max-width: 1100px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.partidos-dia-regresar a {
+  display: inline-block;
+  padding: 12px 20px;
+  background: #16833B;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.15);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.partidos-dia-regresar a:hover {
+  background: #11652e;
+  transform: translateY(-2px);
+}
+
+/* ENCABEZADO */
+
+.partidos-dia-encabezado {
+  max-width: 1100px;
+  margin: 0 auto 35px;
+  padding: 40px 20px;
+  text-align: center;
+  background: #16833B;
+  color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+.partidos-dia-etiqueta {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.partidos-dia-encabezado h1 {
+  margin: 0;
+  font-size: clamp(27px, 5vw, 43px);
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.partidos-dia-fecha {
+  margin: 15px 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.partidos-dia-descripcion {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.92;
+}
+
+/* CONTENIDO */
+
+.partidos-dia-contenido {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* RESUMEN DE PARTIDOS */
+
+.partidos-dia-resumen {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  padding: 15px 20px;
+  background: #fff;
+  border-radius: 10px;
+  border-left: 5px solid #16833B;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.partidos-dia-resumen strong {
+  font-size: 27px;
+  color: #16833B;
+}
+
+.partidos-dia-resumen span {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* CATEGORÍAS */
+
+.partidos-dia-categoria {
+  margin-bottom: 30px;
+}
+
+.partidos-dia-categoria h2 {
+  margin: 0 0 15px;
+  padding: 12px 16px;
+  background: #222;
+  color: #fff;
+  border-left: 6px solid #16833B;
+  border-radius: 7px;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+/* LISTA DE PARTIDOS */
+
+.partidos-dia-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* TARJETAS */
+
+.partidos-dia-tarjeta {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.partidos-dia-tarjeta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.09);
+}
+
+/* HORARIO */
+
+.partidos-dia-hora {
+  width: fit-content;
+  margin: 0 auto 18px;
+  padding: 7px 16px;
+  background: #16833B;
+  color: #fff;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* EQUIPOS Y ESCUDOS */
+
+.partidos-dia-equipos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  text-align: center;
+}
+
+.partidos-dia-equipo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.partidos-dia-escudo {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #f5f5f5;
+  border: 2px solid #e5e5e5;
+  flex-shrink: 0;
+}
+
+.partidos-dia-escudo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 5px;
+}
+
+.partidos-dia-escudo span {
+  color: #16833B;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.partidos-dia-equipo strong {
+  width: 100%;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* VS */
+
+.partidos-dia-vs {
+  flex-shrink: 0;
+  color: #16833B;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+/* ESTADIO */
+
+.partidos-dia-estadio {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 20px;
+  padding-top: 13px;
+  border-top: 1px solid #eee;
+  text-align: center;
+  font-size: 13px;
+}
+
+.partidos-dia-estadio span {
+  color: #777;
+}
+
+.partidos-dia-estadio strong {
+  color: #222;
+}
+
+/* MENSAJES */
+
+.partidos-dia-mensaje,
+.partidos-dia-vacio {
+  padding: 45px 20px;
+  background: #fff;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.partidos-dia-vacio h2 {
+  margin: 0 0 10px;
+  color: #16833B;
+  font-size: 21px;
+}
+
+.partidos-dia-vacio p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.partidos-dia-error {
+  color: #b5121b;
+}
+
+/* PIE DE PÁGINA */
+
+.partidos-dia-pie {
+  margin: 40px auto 0;
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* DISEÑO PARA CELULARES */
+
+@media (max-width: 700px) {
+  .partidos-dia-page {
+    padding: 25px 12px 35px;
+  }
+
+  .partidos-dia-regresar {
+    margin-bottom: 30px;
+  }
+
+  .partidos-dia-encabezado {
+    padding: 30px 15px;
+    border-radius: 12px;
+  }
+
+  .partidos-dia-lista {
+    grid-template-columns: 1fr;
+  }
+
+  .partidos-dia-tarjeta {
+    padding: 18px 14px;
+  }
+
+  .partidos-dia-escudo {
+    width: 65px;
+    height: 65px;
+  }
+
+  .partidos-dia-equipo strong {
+    font-size: 12px;
+  }
+
+  .partidos-dia-equipos {
+    gap: 10px;
+  }
+}

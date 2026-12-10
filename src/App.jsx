@@ -16,6 +16,7 @@ import Categorias from "./pages/Categorias";
 import DetalleCategoria from "./pages/DetalleCategoria";
 import Noticias from "./pages/Noticias";
 import Reglamento from "./pages/Reglamento";
+import PartidosDelDia from "./pages/PartidosDelDia";
 import Login from "./pages/Login";
 import { supabase } from "./lib/supabase";
 import AdminPublicaciones from "./pages/AdminPublicaciones";
@@ -342,6 +343,7 @@ function App() {
         <Route path="/noticias" element={<Noticias />} />
         <Route path="/noticias/:id" element={<DetallePublicacion />} />
         <Route path="/reglamento" element={<Reglamento />} />
+        <Route path="/partidos-del-dia" element={<PartidosDelDia />} />
 
         <Route
           path="/categorias/:nombreCategoria"

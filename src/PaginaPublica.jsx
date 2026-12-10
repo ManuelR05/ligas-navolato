@@ -67,6 +67,7 @@ const activarNotificaciones = async () => {
         <nav className={`public-nav ${menuAbierto ? "menu-abierto" : ""}`}>
           <Link to="/" onClick={cerrarMenu}>Inicio</Link>
           <Link to="/categorias" onClick={cerrarMenu}>Categorías</Link>
+          <Link to="/partidos-del-dia" onClick={cerrarMenu}>⚽ Partidos del día</Link>
           <Link to="/noticias" onClick={cerrarMenu}>Noticias y convocatorias</Link>
           <Link to="/reglamento" onClick={cerrarMenu}>Reglamento de la Liga</Link>
           <a
